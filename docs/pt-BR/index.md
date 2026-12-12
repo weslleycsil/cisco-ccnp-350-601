@@ -25,7 +25,7 @@ Os cursos de origem pertencem a um currículo histórico. As observações nos c
 
 ### Acompanhar o conteúdo DCCOR
 
-O [índice do Cisco U — DCCOR](cisco-u/index.md) está preparado para receber os resumos pela sequência do curso. Essa parte está em preparação; os materiais serão adicionados conforme os estudos avançarem.
+A seção de [estudos DCCOR](dccor/index.md) está preparada para receber resumos e explicações autorais organizados por tema. Essa parte está em preparação; os materiais serão adicionados conforme os estudos avançarem.
 
 ### Consultar um assunto
 

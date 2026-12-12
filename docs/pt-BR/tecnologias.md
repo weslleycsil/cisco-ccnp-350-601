@@ -1,6 +1,6 @@
 # Índice por tecnologia
 
-Este índice reúne os resumos por assunto. Os materiais do Cisco U também poderão ser encontrados pela [sequência do curso](cisco-u/index.md).
+Este índice reúne os resumos por assunto. Os resumos de nível CCNP também poderão ser encontrados na seção de [estudos DCCOR](dccor/index.md).
 
 ## Fundamentos
 

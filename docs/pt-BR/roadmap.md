@@ -23,7 +23,7 @@ Atualização: **10/11/2026**. O curso 640-911 foi concluído e falta a parte fi
 
 ## Dois caminhos para o mesmo conteúdo
 
-- **[Sequência do Cisco U](cisco-u/index.md):** acompanha os módulos efetivamente estudados.
+- **[Estudos DCCOR](dccor/index.md):** reúne os resumos autorais por áreas de estudo. A sequência detalhada do curso é mantida em uma referência pessoal fora deste repositório.
 - **[Índice por tecnologia](tecnologias.md):** facilita consultar e conectar os conceitos.
 
 Os dois índices apontam para o mesmo arquivo de resumo. O mapeamento para os objetivos do exame será preenchido com a versão do blueprint e os módulos utilizados no curso, sem assumir equivalência automática entre eles.
@@ -36,3 +36,7 @@ Os dois índices apontam para o mesmo arquivo de resumo. O mapeamento para os ob
 - [ ] Publicar os resumos pendentes conforme a disponibilidade.
 
 Não há prazo fixo para publicar os resumos. As próximas revisões serão definidas conforme as dúvidas e o andamento real dos estudos.
+
+## Referência do planejamento
+
+Use o [blueprint DCCOR v1.2](dccor/blueprint.md) para conferir a cobertura. Os temas didáticos deste roadmap não representam os domínios ou pesos oficiais.

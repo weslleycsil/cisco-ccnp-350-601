@@ -98,5 +98,10 @@ nav:
           - Modelos de rede: revisao-ccna-dc/640-911/modelos-de-rede.md
           - Endereçamento IPv4: revisao-ccna-dc/640-911/enderecamento-ipv4.md
           - Serviços de rede: revisao-ccna-dc/640-911/servicos-de-rede.md
-  - Cisco U — DCCOR: cisco-u/index.md
+  - Estudos DCCOR:
+      - Visão geral: dccor/index.md
+      - Blueprint da prova: dccor/blueprint.md
+      - Switching:
+          - Spanning Tree: dccor/Network/1.2/spanning-tree.md
+          - Port Channels e LACP: dccor/Network/1.2/port-channels.md
   - Por tecnologia: tecnologias.md

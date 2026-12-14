@@ -1,0 +1,1651 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guia de Estudos CCNP DCCOR 350-601">
+      
+      
+        <meta name="author" content="Weslley Silva">
+      
+      
+        <link rel="canonical" href="https://infra.expert/cisco-ccnp-350-601/dccor/Network/fhrp/hsrp-vrrp/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>DCCOR 350-601 — Redundância de gateway: HSRP e VRRP - Guia de Estudos CCNP DCCOR 350-601</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+3:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans 3";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/reading.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dccor-350-601-redundancia-de-gateway-hsrp-e-vrrp" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../../../.." title="Guia de Estudos CCNP DCCOR 350-601" class="md-header__button md-logo" aria-label="Guia de Estudos CCNP DCCOR 350-601" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Guia de Estudos CCNP DCCOR 350-601
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DCCOR 350-601 — Redundância de gateway: HSRP e VRRP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1M8 13h8v-2H8zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 0 0 5-5 5 5 0 0 0-5-5"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5M7 15a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/weslleycsil/cisco-ccnp-350-601" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    weslleycsil/cisco-ccnp-350-601
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Guia de Estudos CCNP DCCOR 350-601" class="md-nav__button md-logo" aria-label="Guia de Estudos CCNP DCCOR 350-601" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Guia de Estudos CCNP DCCOR 350-601
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/weslleycsil/cisco-ccnp-350-601" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    weslleycsil/cisco-ccnp-350-601
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planejamento
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Planejamento
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../progress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acompanhamento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Revisão CCNA Data Center
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Revisão CCNA Data Center
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../revisao-ccna-dc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DCICN 640-911
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DCICN 640-911
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../revisao-ccna-dc/640-911/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introdução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../revisao-ccna-dc/640-911/modelos-de-rede/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelos de rede
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../revisao-ccna-dc/640-911/enderecamento-ipv4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Endereçamento IPv4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../revisao-ccna-dc/640-911/servicos-de-rede/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serviços de rede
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estudos DCCOR
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Estudos DCCOR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blueprint/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blueprint da prova
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switching
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Switching
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../1.2/spanning-tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spanning Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../1.2/port-channels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Port Channels e LACP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tecnologias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Por tecnologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-por-que-precisamos-de-redundancia-de-primeiro-salto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Por que precisamos de redundância de primeiro salto?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-hsrp-grupo-ip-virtual-e-papeis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. HSRP: grupo, IP virtual e papéis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. HSRP: grupo, IP virtual e papéis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-eleicao-prioridade-e-preemption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Eleição, prioridade e preemption
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-mensagens-e-temporizadores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Mensagens e temporizadores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-hsrpv1-e-hsrpv2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 HSRPv1 e HSRPv2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-tracking-gateway-vivo-saida-indisponivel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Tracking: gateway vivo, saída indisponível
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-hsrp-e-stp-por-que-alinhar-active-e-root" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. HSRP e STP: por que alinhar active e root?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. HSRP e STP: por que alinhar active e root?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-duas-decisoes-independentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Duas decisões independentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-lendo-a-imagem-papeis-desalinhados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Lendo a imagem: papéis desalinhados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-o-que-melhora-ao-alinhar-os-papeis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 O que melhora ao alinhar os papéis?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-distribuir-vlans-sem-perder-o-alinhamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Distribuir VLANs sem perder o alinhamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-hsrp-com-vpc-uma-distincao-importante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. HSRP com vPC: uma distinção importante
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-vrrp-finalidade-semelhante-eleicao-propria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. VRRP: finalidade semelhante, eleição própria
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. VRRP: finalidade semelhante, eleição própria">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-comunicacao-temporizadores-e-versoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Comunicação, temporizadores e versões
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-comparacao-para-revisao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Comparação para revisão
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-exemplo-autoral-hsrp-alinhado-ao-stp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Exemplo autoral: HSRP alinhado ao STP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Exemplo autoral: HSRP alinhado ao STP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sw1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SW1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sw2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SW2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-verificacao-e-pratica-proposta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Verificação e prática proposta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-checklist-de-revisao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Checklist de revisão
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-referencias-e-escopo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Referências e escopo
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="dccor-350-601-redundancia-de-gateway-hsrp-e-vrrp">DCCOR 350-601 — Redundância de gateway: HSRP e VRRP<a class="headerlink" href="#dccor-350-601-redundancia-de-gateway-hsrp-e-vrrp" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Objetivo de estudo:</strong> blueprint <strong>1.1.d — FHRP</strong>. A identificação <strong>1.3</strong> usada no acompanhamento pessoal corresponde à unidade de estudo, não ao objetivo 1.3 do exame.<br />
+<strong>Referência principal:</strong> <em>CCNP and CCIE Data Center Core DCCOR 350-601 Official Cert Guide</em>, 2ª edição, capítulo 1, páginas impressas 69–84.<br />
+<strong>Base de elaboração:</strong> anotações pessoais de First-Hop Redundancy Protocols, páginas 2–8.<br />
+<strong>Estado editorial:</strong> revisado pelo autor em <strong>13/12/2026</strong>. Exemplos não executados em laboratório.</p>
+</blockquote>
+<h2 id="1-por-que-precisamos-de-redundancia-de-primeiro-salto">1. Por que precisamos de redundância de primeiro salto?<a class="headerlink" href="#1-por-que-precisamos-de-redundancia-de-primeiro-salto" title="Permanent link">&para;</a></h2>
+<p>Um host pode ter uma rede local funcionando e ainda perder o acesso a outras sub-redes se seu gateway falhar. Ter dois roteadores conectados à VLAN não resolve isso automaticamente: o host continua enviando os pacotes ao endereço configurado como gateway.</p>
+<p>Os <strong>First-Hop Redundancy Protocols (FHRPs)</strong> permitem que equipamentos ofereçam uma identidade virtual de gateway. O host utiliza essa identidade, enquanto os participantes coordenam quem assume seu atendimento. O foco deste resumo é <strong>HSRP</strong> e <strong>VRRP</strong>.</p>
+<p>Considere uma VLAN com estes endereços:</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Endereço de exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SVI do SW1</td>
+<td><code>192.168.10.2/24</code></td>
+</tr>
+<tr>
+<td>SVI do SW2</td>
+<td><code>192.168.10.3/24</code></td>
+</tr>
+<tr>
+<td>Gateway virtual</td>
+<td><code>192.168.10.1</code></td>
+</tr>
+<tr>
+<td>Host</td>
+<td><code>192.168.10.50/24</code>, gateway <code>192.168.10.1</code></td>
+</tr>
+</tbody>
+</table>
+<p>Os switches mantêm seus endereços próprios. O endereço virtual representa o serviço redundante. Se houver uma troca de responsável, não é necessário reconfigurar o gateway nos hosts.</p>
+<p><strong>Atenção:</strong> redundância do gateway não garante conectividade completa até o destino. Rotas, uplinks, VLANs e caminhos de camada 2 também precisam estar operacionais. Uma transição pode causar perda temporária de pacotes; “transparente ao host” não significa perda zero.</p>
+<h2 id="2-hsrp-grupo-ip-virtual-e-papeis">2. HSRP: grupo, IP virtual e papéis<a class="headerlink" href="#2-hsrp-grupo-ip-virtual-e-papeis" title="Permanent link">&para;</a></h2>
+<p>O <strong>Hot Standby Router Protocol (HSRP)</strong> é um protocolo Cisco. Um grupo representa um roteador virtual, com IP virtual e MAC virtual. Na operação convencional, os papéis são:</p>
+<ul>
+<li><strong>Active:</strong> atende o gateway virtual, responde às solicitações ARP pelo endereço virtual e encaminha os pacotes enviados ao MAC virtual.</li>
+<li><strong>Standby:</strong> acompanha o active e pode assumir sua função quando ele falha ou quando as condições configuradas determinam uma troca.</li>
+<li><strong>Outros participantes:</strong> podem integrar o grupo sem ocupar esses dois papéis naquele momento.</li>
+</ul>
+<p>Para alcançar outra sub-rede, o host consulta sua tabela de rotas e seleciona o gateway. Em IPv4, usa ARP para descobrir o MAC associado ao IP virtual. O quadro tem como destino esse <strong>MAC virtual</strong>, mas o pacote IP mantém o endereço do destino final. O active recebe o quadro e roteia o pacote.</p>
+<p>Na troca de active, a identidade virtual permanece. A rede precisa ajustar o encaminhamento até o novo responsável; os hosts continuam usando o mesmo gateway.</p>
+<h3 id="21-eleicao-prioridade-e-preemption">2.1 Eleição, prioridade e preemption<a class="headerlink" href="#21-eleicao-prioridade-e-preemption" title="Permanent link">&para;</a></h3>
+<p>Uma <strong>prioridade maior</strong> tem preferência para active; o padrão estudado no NX-OS é <strong>100</strong>. A prioridade expressa a preferência, mas não significa que um equipamento que retorna vá retirar automaticamente um active saudável.</p>
+<p>A opção <strong><code>preempt</code></strong> permite assumir o papel de active quando o participante tem prioridade superior ao active atual. No contexto do livro, a preempção HSRP vem <strong>desabilitada</strong>. Pode-se aplicar um atraso para permitir que interfaces e roteamento se estabilizem antes da retomada.</p>
+<p>Diferencie duas situações: assumir após a falha do active é failover; substituir um active ainda operacional por preferência de prioridade envolve preempção.</p>
+<h3 id="22-mensagens-e-temporizadores">2.2 Mensagens e temporizadores<a class="headerlink" href="#22-mensagens-e-temporizadores" title="Permanent link">&para;</a></h3>
+<p>Os participantes trocam mensagens de controle. <strong>Hello</strong> anuncia estado e prioridade; <strong>Coup</strong> participa da tomada do papel active; <strong>Resign</strong> indica a renúncia ao papel.</p>
+<p>Nas anotações, os valores usuais de HSRP são <strong>hello de 3 segundos</strong> e <strong>hold de 10 segundos</strong>. Hello é o intervalo entre anúncios; hold é o tempo de validade das informações recebidas, não uma pausa obrigatória adicional após cada hello. O comportamento real depende da configuração e dos mecanismos de detecção utilizados.</p>
+<p>Reduzir temporizadores pode acelerar a detecção, mas exige avaliar estabilidade, capacidade e suporte da plataforma. Verifique os valores operacionais, em vez de assumir que todo grupo usa os padrões.</p>
+<h3 id="23-hsrpv1-e-hsrpv2">2.3 HSRPv1 e HSRPv2<a class="headerlink" href="#23-hsrpv1-e-hsrpv2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Característica IPv4</th>
+<th>HSRPv1</th>
+<th>HSRPv2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grupos</td>
+<td>0–255</td>
+<td>0–4095</td>
+</tr>
+<tr>
+<td>Multicast de controle</td>
+<td><code>224.0.0.2</code></td>
+<td><code>224.0.0.102</code></td>
+</tr>
+<tr>
+<td>Transporte</td>
+<td>UDP 1985</td>
+<td>UDP 1985</td>
+</tr>
+<tr>
+<td>Faixa de MAC virtual</td>
+<td><code>0000.0c07.ac00</code>–<code>0000.0c07.acff</code></td>
+<td><code>0000.0c9f.f000</code>–<code>0000.0c9f.ffff</code></td>
+</tr>
+</tbody>
+</table>
+<p>O NX-OS apresentado no livro usa versão 1 por padrão. As versões <strong>não interoperam no mesmo grupo</strong>; configure os participantes de maneira coerente. Alterar a versão reinicializa o grupo e muda sua identidade MAC virtual.</p>
+<p>O HSRPv2 também é necessário para o uso de HSRP IPv6 tratado nas anotações. Isso não significa reutilizar ARP ou os endereços multicast IPv4 em IPv6.</p>
+<h2 id="3-tracking-gateway-vivo-saida-indisponivel">3. Tracking: gateway vivo, saída indisponível<a class="headerlink" href="#3-tracking-gateway-vivo-saida-indisponivel" title="Permanent link">&para;</a></h2>
+<p>O active pode continuar enviando hellos pela VLAN mesmo após perder seu uplink para o restante da rede. Nesse caso, seus vizinhos ainda o consideram vivo, mas ele pode não oferecer uma saída útil.</p>
+<p>O <strong>tracking</strong> associa o estado de uma interface ou objeto à prioridade HSRP. Exemplo conceitual:</p>
+<ul>
+<li>SW1 tem prioridade 110 e SW2 tem 100.</li>
+<li>Uma falha acompanhada reduz a prioridade do SW1 em 20, para 90.</li>
+<li>Com a preempção apropriada, o SW2, agora preferencial, pode assumir.</li>
+</ul>
+<p>O decremento precisa ser suficiente para alterar a ordem desejada. Reduzir 110 para 105 não torna um participante de prioridade 100 preferível.</p>
+<p><strong>Atenção:</strong> acompanhar o estado físico de uma interface não detecta necessariamente uma falha remota. Escolha um objeto que represente a disponibilidade que se deseja proteger e confira as rotas alternativas existentes.</p>
+<h2 id="4-hsrp-e-stp-por-que-alinhar-active-e-root">4. HSRP e STP: por que alinhar active e root?<a class="headerlink" href="#4-hsrp-e-stp-por-que-alinhar-active-e-root" title="Permanent link">&para;</a></h2>
+<p>Esta seção considera uma <strong>topologia tradicional de camada 2</strong>, com caminhos redundantes sujeitos ao STP, sem o encaminhamento especial de vPC.</p>
+<h3 id="41-duas-decisoes-independentes">4.1 Duas decisões independentes<a class="headerlink" href="#41-duas-decisoes-independentes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Protocolo</th>
+<th>Decisão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>STP</strong></td>
+<td>Define uma topologia L2 sem loops e quais portas encaminham ou ficam em estado alternativo/descartando</td>
+</tr>
+<tr>
+<td><strong>HSRP</strong></td>
+<td>Define qual participante atende o gateway virtual do grupo</td>
+</tr>
+</tbody>
+</table>
+<p>O STP não escolhe o active HSRP. O HSRP não escolhe a root bridge nem desbloqueia um uplink. Por isso, configurações independentes podem produzir um caminho funcional, mas desnecessariamente longo.</p>
+<h3 id="42-lendo-a-imagem-papeis-desalinhados">4.2 Lendo a imagem: papéis desalinhados<a class="headerlink" href="#42-lendo-a-imagem-papeis-desalinhados" title="Permanent link">&para;</a></h3>
+<p><img alt="Topologia com SW1 como root STP e SW2 como active HSRP para as VLANs 10 e 20" src="../images/hsrp-stp-desalinhados.png" /></p>
+<p><em>Diagrama Cisco fornecido pelo autor para ilustrar o desalinhamento entre os papéis STP e HSRP. Os rótulos superiores identificam SW1 à esquerda e SW2 à direita.</em></p>
+<p>Na topologia ilustrada, <strong>SW1 é root STP</strong> para as VLANs 10 e 20, enquanto <strong>SW2 é active HSRP</strong> dessas VLANs. Os bloqueios indicados fazem o caminho de camada 2 chegar ao lado do SW1 antes de alcançar o gateway no SW2.</p>
+<p>Acompanhe o envio de um host para uma rede remota:</p>
+<ol>
+<li>O host entrega o pacote num quadro destinado ao <strong>MAC virtual HSRP</strong>.</li>
+<li>O switch de acesso encaminha o quadro pelo caminho L2 disponível. No exemplo, esse caminho leva ao SW1.</li>
+<li>SW1 ser root STP não o torna responsável pelo gateway virtual: o active é SW2. Na operação convencional ilustrada, SW1 comuta o quadro até SW2 pelo enlace entre os switches de distribuição.</li>
+<li>SW2 recebe o quadro destinado ao gateway virtual e roteia o pacote em direção ao core.</li>
+</ol>
+<p>O caminho inclui, portanto, <strong>acesso → SW1 → SW2 → core</strong>. A travessia entre SW1 e SW2 acrescenta uso de banda e uma etapa ao encaminhamento.</p>
+<p><strong>Atenção:</strong> não é o STP que encaminha cada pacote “para a root”. O STP estabelece estados de portas; depois, os switches encaminham quadros conforme a tabela MAC e os caminhos permitidos. A passagem por SW1 decorre da topologia e dos estados mostrados no exemplo. A root não é um destino obrigatório de todo tráfego de toda rede.</p>
+<h3 id="43-o-que-melhora-ao-alinhar-os-papeis">4.3 O que melhora ao alinhar os papéis?<a class="headerlink" href="#43-o-que-melhora-ao-alinhar-os-papeis" title="Permanent link">&para;</a></h3>
+<p>Se <strong>SW1 também for active HSRP</strong> da VLAN, ele pode receber e rotear o quadro diretamente no ponto ao qual o caminho L2 já o entregou. No cenário ilustrado, o caminho fica <strong>acesso → SW1 → core</strong>, evitando atravessar o enlace entre os switches de distribuição apenas para alcançar o active.</p>
+<p>Por isso, a recomendação é manter <strong>root STP e active HSRP no mesmo switch para cada VLAN</strong>, com o segundo switch preparado como root secundária e standby.</p>
+<p>Isso é uma recomendação de <strong>eficiência do desenho</strong>, não uma exigência para formar o grupo HSRP. Papéis desalinhados podem funcionar, mas produzem caminhos menos eficientes, dependendo da topologia. Em uma falha, também pode haver desalinhamento temporário enquanto os protocolos convergem.</p>
+<h3 id="44-distribuir-vlans-sem-perder-o-alinhamento">4.4 Distribuir VLANs sem perder o alinhamento<a class="headerlink" href="#44-distribuir-vlans-sem-perder-o-alinhamento" title="Permanent link">&para;</a></h3>
+<p>Não é necessário concentrar todas as VLANs no mesmo equipamento:</p>
+<table>
+<thead>
+<tr>
+<th>VLAN</th>
+<th>Root STP / active HSRP preferidos</th>
+<th>Root secundária / standby preferidos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>SW1</td>
+<td>SW2</td>
+</tr>
+<tr>
+<td>20</td>
+<td>SW2</td>
+<td>SW1</td>
+</tr>
+</tbody>
+</table>
+<p>Assim, os dois switches atendem tráfego em operação normal, mas cada VLAN mantém seu caminho L2 alinhado ao gateway. É uma distribuição <strong>entre VLANs/grupos</strong>, não balanceamento automático de um único grupo HSRP entre active e standby.</p>
+<p>As prioridades trabalham em sentidos diferentes: <strong>menor prioridade de bridge favorece root STP; maior prioridade HSRP favorece active</strong>. Os números não precisam coincidir. Também não é obrigatório que o número do grupo seja igual ao número da VLAN; usar a mesma identificação facilita a operação.</p>
+<p>Com MST, o alinhamento precisa considerar a instância que reúne as VLANs: a escolha de root ocorre por instância, exigindo coerência com os gateways das VLANs mapeadas.</p>
+<h2 id="5-hsrp-com-vpc-uma-distincao-importante">5. HSRP com vPC: uma distinção importante<a class="headerlink" href="#5-hsrp-com-vpc-uma-distincao-importante" title="Permanent link">&para;</a></h2>
+<p><img alt="HSRP com vPC: os dois peers encaminham localmente o tráfego da VLAN 3 em direção ao core" src="../images/hsrp-vpc-encaminhamento-local.png" /></p>
+<p><em>Diagrama Cisco fornecido pelo autor. As setas mostram que o tráfego pode seguir pelo peer que o recebeu em direção ao core. O símbolo sobre o caminho entre peers destaca que não é necessário atravessar o peer-link apenas para alcançar o active HSRP; não representa uma falha física do peer-link nem uma proibição de todo tráfego por ele.</em></p>
+<p>O livro, no capítulo 2, página impressa 131, descreve um comportamento específico: em um par vPC, <strong>os dois peers podem encaminhar localmente tráfego destinado ao MAC virtual HSRP</strong>, mesmo mantendo os papéis active e standby no protocolo.</p>
+<p>Assim, não aplique diretamente o desenho tradicional da seção anterior ao par vPC. Um peer standby HSRP não precisa atravessar o peer-link apenas porque o outro peer é active. Os mecanismos de encaminhamento do vPC procuram evitar essa travessia desnecessária.</p>
+<p>Isso não significa dois actives HSRP no mesmo grupo. Tampouco significa que vPC primary, HSRP active e root STP sejam o mesmo papel. Consulte o <a href="../../1.2/virtual-port-channels/">resumo de vPC</a> para peer-gateway, peer-switch e a distinção entre canal L2 e roteamento nas SVIs.</p>
+<h2 id="6-vrrp-finalidade-semelhante-eleicao-propria">6. VRRP: finalidade semelhante, eleição própria<a class="headerlink" href="#6-vrrp-finalidade-semelhante-eleicao-propria" title="Permanent link">&para;</a></h2>
+<p>O <strong>Virtual Router Redundancy Protocol (VRRP)</strong> é padronizado e também oferece um gateway virtual. O livro usa os termos <strong>master</strong> para o responsável e <strong>backup</strong> para os demais participantes.</p>
+<p>O master envia advertisements. Se ele falhar, um backup assume conforme a eleição. A prioridade padrão dos backups é <strong>100</strong>; a maior prioridade é preferida e, no empate descrito no livro, o maior IP decide.</p>
+<p>Uma diferença importante é o <strong>IP address owner</strong>: o endereço virtual pode coincidir com o endereço real de um participante. Esse proprietário usa prioridade <strong>255</strong> e tem tratamento especial para assumir o papel de master. Não confunda esse caso com um backup de prioridade configurada entre 1 e 254.</p>
+<p>A <strong>preempção VRRP vem habilitada</strong> no contexto estudado, ao contrário do padrão HSRP. Tracking também pode alterar a prioridade para refletir a perda de uma saída importante.</p>
+<h3 id="61-comunicacao-temporizadores-e-versoes">6.1 Comunicação, temporizadores e versões<a class="headerlink" href="#61-comunicacao-temporizadores-e-versoes" title="Permanent link">&para;</a></h3>
+<p>Para IPv4, o VRRP envia seus anúncios ao endereço multicast <strong><code>224.0.0.18</code></strong>, diretamente sobre IP, sem utilizar TCP ou UDP. O campo <strong>Protocol</strong> do cabeçalho IPv4 recebe o valor <strong>112</strong>, indicando que o conteúdo transportado é uma mensagem VRRP. <strong>112 é um número de protocolo IP, não uma porta.</strong></p>
+<p>Compare o encapsulamento das mensagens de controle:</p>
+<table>
+<thead>
+<tr>
+<th>Protocolo</th>
+<th>Encapsulamento</th>
+<th>Identificação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HSRP</strong></td>
+<td>IP → UDP → HSRP</td>
+<td>O campo Protocol do IPv4 indica UDP (<strong>17</strong>); no cabeçalho UDP, a porta de destino é <strong>1985</strong></td>
+</tr>
+<tr>
+<td><strong>VRRP</strong></td>
+<td>IP → VRRP</td>
+<td>O campo Protocol do IPv4 indica VRRP (<strong>112</strong>); não há cabeçalho UDP nem porta TCP/UDP</td>
+</tr>
+</tbody>
+</table>
+<p>O endereço multicast informa <strong>para onde o anúncio é enviado</strong>. O número de protocolo IP informa <strong>como interpretar o conteúdo do pacote IP</strong>. Uma porta UDP, quando esse transporte é utilizado, identifica o serviço dentro do UDP.</p>
+<p>O intervalo padrão de advertisement VRRP apresentado no livro é <strong>1 segundo</strong>.</p>
+<p>As anotações resumem a detecção em aproximadamente 3 segundos, mas isso não deve ser interpretado como um hold fixo universal: o tempo de detecção VRRP considera o intervalo de anúncios e um componente associado à prioridade. Confira o temporizador efetivo na versão utilizada.</p>
+<ul>
+<li><strong>VRRPv2:</strong> IPv4.</li>
+<li><strong>VRRPv3:</strong> IPv4 e IPv6.</li>
+</ul>
+<p>Os detalhes de comandos e recursos variam com versão e plataforma. Não transfira automaticamente autenticação, formato de configuração ou temporizadores de uma versão para outra.</p>
+<h2 id="7-comparacao-para-revisao">7. Comparação para revisão<a class="headerlink" href="#7-comparacao-para-revisao" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th>HSRP</th>
+<th>VRRP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Origem</td>
+<td>Cisco</td>
+<td>Padrão aberto</td>
+</tr>
+<tr>
+<td>Responsável pelo gateway</td>
+<td>Active</td>
+<td>Master, na terminologia do livro</td>
+</tr>
+<tr>
+<td>Reserva</td>
+<td>Standby; outros participantes podem integrar o grupo</td>
+<td>Backups</td>
+</tr>
+<tr>
+<td>Prioridade padrão estudada</td>
+<td>100</td>
+<td>100 para backups</td>
+</tr>
+<tr>
+<td>Preempção padrão estudada</td>
+<td>Desabilitada</td>
+<td>Habilitada; proprietário do IP tem tratamento próprio</td>
+</tr>
+<tr>
+<td>Comunicação de controle IPv4</td>
+<td>Multicast, UDP 1985</td>
+<td>Multicast, protocolo IP 112</td>
+</tr>
+<tr>
+<td>IP virtual igual ao IP real de participante</td>
+<td>No modelo deste resumo, VIP distinto dos endereços reais</td>
+<td>Permitido: IP address owner</td>
+</tr>
+<tr>
+<td>Distribuição de carga convencional</td>
+<td>Diferentes grupos/VLANs com actives diferentes</td>
+<td>Diferentes grupos/VLANs com masters diferentes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-exemplo-autoral-hsrp-alinhado-ao-stp">8. Exemplo autoral: HSRP alinhado ao STP<a class="headerlink" href="#8-exemplo-autoral-hsrp-alinhado-ao-stp" title="Permanent link">&para;</a></h2>
+<p>Exemplo de <strong>NX-OS com SVIs</strong>, VLAN 10, SW1 preferido como root e active. Pressupõe VLAN e trunks configurados, conectividade L2 entre participantes, modo STP compatível e rotas para os destinos. Não é uma configuração completa.</p>
+<h3 id="sw1">SW1<a class="headerlink" href="#sw1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>feature interface-vlan
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>feature hsrp
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>spanning-tree vlan 10 priority 4096
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>interface vlan 10
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  ip address 192.168.10.2/24
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>  no shutdown
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>  hsrp version 2
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>  hsrp 10
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    ip 192.168.10.1
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    priority 110
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    preempt
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    no shutdown
+</span></code></pre></div>
+<h3 id="sw2">SW2<a class="headerlink" href="#sw2" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>feature interface-vlan
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>feature hsrp
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>spanning-tree vlan 10 priority 8192
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>interface vlan 10
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>  ip address 192.168.10.3/24
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>  no shutdown
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>  hsrp version 2
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>  hsrp 10
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    ip 192.168.10.1
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    priority 100
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    preempt
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    no shutdown
+</span></code></pre></div>
+<p>Os valores STP são preferências perante os demais participantes: outro switch com bridge ID preferível ainda pode vencer. Confira o resultado operacional. Os exemplos não incluem tracking; antes de implantá-lo, defina que falha acompanhar e como ela deve alterar a preferência pelo gateway.</p>
+<h2 id="9-verificacao-e-pratica-proposta">9. Verificação e prática proposta<a class="headerlink" href="#9-verificacao-e-pratica-proposta" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Comando NX-OS</th>
+<th>O que conferir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>show hsrp</code></td>
+<td>Grupo, versão, active/standby, VIP, prioridades e temporizadores</td>
+</tr>
+<tr>
+<td><code>show vrrp</code></td>
+<td>Estado, prioridade e configuração dos grupos VRRP</td>
+</tr>
+<tr>
+<td><code>show spanning-tree vlan 10</code></td>
+<td>Root efetiva e portas que encaminham na VLAN</td>
+</tr>
+<tr>
+<td><code>show interface vlan 10</code></td>
+<td>Estado da SVI</td>
+</tr>
+<tr>
+<td><code>show ip arp</code></td>
+<td>Resolução de endereços IPv4</td>
+</tr>
+<tr>
+<td><code>show track</code></td>
+<td>Estado dos objetos acompanhados</td>
+</tr>
+<tr>
+<td><code>show ip route</code></td>
+<td>Caminhos de camada 3 disponíveis</td>
+</tr>
+</tbody>
+</table>
+<p>Roteiro autoral, ainda não executado:</p>
+<ol>
+<li>Confirmar gateway virtual nos hosts e papéis nos dois switches.</li>
+<li>Identificar root e caminhos STP antes de testar tráfego remoto.</li>
+<li>Comparar um desenho desalinhado com um alinhado, observando o enlace entre os switches de distribuição.</li>
+<li>Desligar o active num laboratório isolado e observar a troca de responsável, conectividade e perda transitória.</li>
+<li>Restaurar o equipamento e comparar o retorno com e sem preempção.</li>
+<li>Testar a falha do uplink mantendo a SVI ativa; depois avaliar tracking e o decremento adequado.</li>
+</ol>
+<p>Um ping bem-sucedido não demonstra sozinho que o caminho esteja alinhado ou que todas as falhas estejam protegidas. Correlacione estados HSRP/VRRP, STP, rotas e contadores.</p>
+<h2 id="10-checklist-de-revisao">10. Checklist de revisão<a class="headerlink" href="#10-checklist-de-revisao" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Distinguir IP real, IP virtual, MAC real e MAC virtual.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar failover e preempção como eventos diferentes.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Comparar versões HSRP e seus identificadores IPv4.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar por que a perda de uplink pode exigir tracking.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Descrever o caminho desalinhado da imagem, etapa por etapa.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar por que active HSRP e root STP devem ser alinhados por VLAN no desenho tradicional.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Distinguir recomendação de eficiência e requisito de funcionamento.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Distribuir VLANs entre switches mantendo o alinhamento.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Separar o comportamento HSRP tradicional do encaminhamento local com vPC.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Comparar eleição, proprietário do IP e preempção de VRRP.</li>
+</ul>
+<h2 id="11-referencias-e-escopo">11. Referências e escopo<a class="headerlink" href="#11-referencias-e-escopo" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Livro principal:</strong> Somit Maloo, Iskren Nikolov e Firas Ahmed. <em>CCNP and CCIE Data Center Core DCCOR 350-601 Official Cert Guide</em>, 2ª edição, Cisco Press, ©2024, ISBN 978-0-13-822808-8. Capítulo 1, <strong>Hot Standby Router Protocol</strong>, <strong>Virtual Router Redundancy Protocol</strong>, prioridades, tracking, IPv6 e configuração/verificação: páginas impressas <strong>69–84</strong>, páginas <strong>115–130 do PDF pessoal</strong>. Capítulo 2, <strong>vPC HSRP Gateway Considerations</strong>, página impressa <strong>131</strong>, página <strong>177 do PDF</strong>.</li>
+<li><strong>Anotações pessoais:</strong> <em>Implementing First-Hop Redundancy Protocols</em>, páginas <strong>2–8</strong>. Incluem a recomendação de alinhamento HSRP/STP e o comportamento com vPC.</li>
+<li><strong>Complemento de desenho:</strong> <a href="https://www.cisco.com/en/US/docs/solutions/Enterprise/Campus/HA_campus_DG/hacampusdg.html">Cisco — Campus Network for High Availability Design Guide</a>: alinhamento entre HSRP e a root Rapid PVST+ no desenho tradicional.</li>
+<li><strong>Ilustração:</strong> diagrama Cisco enviado pelo autor; a captura textual adicional foi usada como contexto para desenvolver a explicação, sem reproduzir o slide completo.</li>
+</ul>
+<p>As explicações, tabelas e exemplos são autorais. Os PDFs pessoais permanecem fora do repositório público. Estudo concluído não implica resumo revisado, publicação ou laboratório realizado.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Weslley Silva &copy; 2025
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/weslleycsil" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://linkedin.com/in/weslleycsil" target="_blank" rel="noopener" title="linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": [], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

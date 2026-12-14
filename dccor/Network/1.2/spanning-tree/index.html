@@ -1,0 +1,2354 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guia de Estudos CCNP DCCOR 350-601">
+      
+      
+        <meta name="author" content="Weslley Silva">
+      
+      
+        <link rel="canonical" href="https://infra.expert/cisco-ccnp-350-601/dccor/Network/1.2/spanning-tree/">
+      
+      
+        <link rel="prev" href="../../../blueprint/">
+      
+      
+        <link rel="next" href="../port-channels/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Spanning Tree - Guia de Estudos CCNP DCCOR 350-601</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+3:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans 3";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/reading.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dccor-350-601-spanning-tree-protocol-stp" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../../../.." title="Guia de Estudos CCNP DCCOR 350-601" class="md-header__button md-logo" aria-label="Guia de Estudos CCNP DCCOR 350-601" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Guia de Estudos CCNP DCCOR 350-601
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Spanning Tree
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1M8 13h8v-2H8zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 0 0 5-5 5 5 0 0 0-5-5"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5M7 15a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/weslleycsil/cisco-ccnp-350-601" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    weslleycsil/cisco-ccnp-350-601
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Guia de Estudos CCNP DCCOR 350-601" class="md-nav__button md-logo" aria-label="Guia de Estudos CCNP DCCOR 350-601" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Guia de Estudos CCNP DCCOR 350-601
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/weslleycsil/cisco-ccnp-350-601" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    weslleycsil/cisco-ccnp-350-601
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planejamento
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Planejamento
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../progress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acompanhamento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Revisão CCNA Data Center
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Revisão CCNA Data Center
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../revisao-ccna-dc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DCICN 640-911
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DCICN 640-911
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../revisao-ccna-dc/640-911/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introdução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../revisao-ccna-dc/640-911/modelos-de-rede/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelos de rede
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../revisao-ccna-dc/640-911/enderecamento-ipv4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Endereçamento IPv4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../revisao-ccna-dc/640-911/servicos-de-rede/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serviços de rede
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estudos DCCOR
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Estudos DCCOR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blueprint/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blueprint da prova
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switching
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Switching
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spanning Tree
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spanning Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-visao-geral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Visão geral
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Visão geral">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-eleicao-da-root-e-escolha-dos-caminhos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Eleição da root e escolha dos caminhos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-papel-estado-e-tipo-de-porta-sao-conceitos-diferentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Papel, estado e tipo de porta são conceitos diferentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-rstp-pvst-e-rapid-pvst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. RSTP, PVST+ e Rapid PVST+
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. RSTP, PVST+ e Rapid PVST+">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-rstp-rapid-spanning-tree-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 RSTP — Rapid Spanning Tree Protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-pvst-per-vlan-spanning-tree-plus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 PVST+ — Per-VLAN Spanning Tree Plus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-rapid-pvst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Rapid PVST+
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-por-que-a-convergencia-e-rapida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Por que a convergência é rápida
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-rapid-pvst-versus-mst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Rapid PVST+ versus MST
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-tipos-de-portas-stp-no-nx-os" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Tipos de portas STP no NX-OS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Tipos de portas STP no NX-OS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-edge-port-antigo-portfast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Edge Port (antigo PortFast)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-extensoes-e-mecanismos-de-protecao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Extensões e mecanismos de proteção
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Extensões e mecanismos de proteção">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-bpdu-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 BPDU Guard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-bpdu-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 BPDU Filter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2 BPDU Filter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#global-filtra-o-envio-mas-mantem-o-recebimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Global: filtra o envio, mas mantém o recebimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#por-interface-filtra-nos-dois-sentidos-sem-retorno-automatico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por interface: filtra nos dois sentidos, sem retorno automático
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-root-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Root Guard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-links-unidirecionais-e-perda-de-bpdus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Links unidirecionais e perda de BPDUs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-loop-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Loop Guard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-bridge-assurance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Bridge Assurance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-udld-unidirectional-link-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 UDLD — Unidirectional Link Detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-comparativo-das-protecoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Comparativo das proteções
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-comandos-uteis-cisco-nx-os" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Comandos úteis — Cisco NX-OS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Comandos úteis — Cisco NX-OS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-configuracao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Configuração
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-verificacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Verificação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-troubleshooting-o-que-procurar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Troubleshooting: o que procurar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-cenarios-de-laboratorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Cenários de laboratório
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Cenários de laboratório">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#laboratorio-a-edge-e-bpdu-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Laboratório A — Edge e BPDU Guard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#laboratorio-b-root-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Laboratório B — Root Guard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#laboratorio-c-loop-guard-bridge-assurance-e-udld" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Laboratório C — Loop Guard, Bridge Assurance e UDLD
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-checklist-de-revisao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Checklist de revisão
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-fontes-e-escopo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Fontes e escopo
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../port-channels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Port Channels e LACP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tecnologias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Por tecnologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-visao-geral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Visão geral
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Visão geral">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-eleicao-da-root-e-escolha-dos-caminhos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Eleição da root e escolha dos caminhos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-papel-estado-e-tipo-de-porta-sao-conceitos-diferentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Papel, estado e tipo de porta são conceitos diferentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-rstp-pvst-e-rapid-pvst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. RSTP, PVST+ e Rapid PVST+
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. RSTP, PVST+ e Rapid PVST+">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-rstp-rapid-spanning-tree-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 RSTP — Rapid Spanning Tree Protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-pvst-per-vlan-spanning-tree-plus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 PVST+ — Per-VLAN Spanning Tree Plus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-rapid-pvst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Rapid PVST+
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-por-que-a-convergencia-e-rapida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Por que a convergência é rápida
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-rapid-pvst-versus-mst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Rapid PVST+ versus MST
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-tipos-de-portas-stp-no-nx-os" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Tipos de portas STP no NX-OS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Tipos de portas STP no NX-OS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-edge-port-antigo-portfast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Edge Port (antigo PortFast)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-extensoes-e-mecanismos-de-protecao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Extensões e mecanismos de proteção
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Extensões e mecanismos de proteção">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-bpdu-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 BPDU Guard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-bpdu-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 BPDU Filter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2 BPDU Filter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#global-filtra-o-envio-mas-mantem-o-recebimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Global: filtra o envio, mas mantém o recebimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#por-interface-filtra-nos-dois-sentidos-sem-retorno-automatico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por interface: filtra nos dois sentidos, sem retorno automático
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-root-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Root Guard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-links-unidirecionais-e-perda-de-bpdus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Links unidirecionais e perda de BPDUs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-loop-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Loop Guard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-bridge-assurance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Bridge Assurance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-udld-unidirectional-link-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 UDLD — Unidirectional Link Detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-comparativo-das-protecoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Comparativo das proteções
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-comandos-uteis-cisco-nx-os" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Comandos úteis — Cisco NX-OS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Comandos úteis — Cisco NX-OS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-configuracao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Configuração
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-verificacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Verificação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-troubleshooting-o-que-procurar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Troubleshooting: o que procurar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-cenarios-de-laboratorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Cenários de laboratório
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Cenários de laboratório">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#laboratorio-a-edge-e-bpdu-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Laboratório A — Edge e BPDU Guard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#laboratorio-b-root-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Laboratório B — Root Guard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#laboratorio-c-loop-guard-bridge-assurance-e-udld" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Laboratório C — Loop Guard, Bridge Assurance e UDLD
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-checklist-de-revisao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Checklist de revisão
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-fontes-e-escopo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Fontes e escopo
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="dccor-350-601-spanning-tree-protocol-stp">DCCOR 350-601 — Spanning Tree Protocol (STP)<a class="headerlink" href="#dccor-350-601-spanning-tree-protocol-stp" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Objetivo de estudo:</strong> blueprint 1.2 — protocolos de switching; este resumo trata da parte de Spanning Tree. LACP e vPC exigem estudo separado.<br />
+<strong>Referência principal:</strong> <em>CCNP and CCIE Data Center Core DCCOR 350-601 Official Cert Guide</em>, 2ª edição, capítulo 2, páginas impressas 93–108.<br />
+<strong>Base de revisão:</strong> anotações pessoais de STP, páginas 2–11, confrontadas com o livro.<br />
+<strong>Convenção:</strong> <strong>[Complemento]</strong> desenvolve conceitos além das anotações; <strong>[Atenção]</strong> destaca distinções importantes.</p>
+</blockquote>
+<h2 id="1-visao-geral">1. Visão geral<a class="headerlink" href="#1-visao-geral" title="Permanent link">&para;</a></h2>
+<p>O <strong>Spanning Tree Protocol (STP)</strong> evita loops de camada 2 em topologias Ethernet com caminhos redundantes. Para isso, os switches trocam <strong>Bridge Protocol Data Units (BPDUs)</strong>, elegem uma <strong>Root Bridge</strong> e determinam quais portas podem encaminhar tráfego sem criar ciclos.</p>
+<p>As anotações pessoais concentram-se nas variantes rápidas do STP em Nexus e nos mecanismos de proteção: <strong>Edge Port, BPDU Guard, BPDU Filter, Root Guard, Loop Guard, Bridge Assurance e UDLD</strong>.</p>
+<p><strong>[Complemento]</strong> O STP não substitui um bom desenho de topologia: protege a rede quando existem caminhos de camada 2 redundantes, mas depende da troca correta de BPDUs e da configuração apropriada das portas.</p>
+<h3 id="11-eleicao-da-root-e-escolha-dos-caminhos">1.1 Eleição da root e escolha dos caminhos<a class="headerlink" href="#11-eleicao-da-root-e-escolha-dos-caminhos" title="Permanent link">&para;</a></h3>
+<p><strong>[Complemento do livro]</strong> A topologia é construída por instância STP. Em Rapid PVST+, cada VLAN tem sua própria eleição e árvore.</p>
+<ol>
+<li>A <strong>Root Bridge</strong> é o switch com o menor Bridge ID. A comparação considera a prioridade e a extensão de sistema; em caso de igualdade, o menor endereço MAC desempata.</li>
+<li>Cada switch que não é root escolhe uma <strong>Root Port</strong>, seu melhor caminho até a root, considerando o custo acumulado anunciado e o custo local.</li>
+<li>Cada segmento tem uma <strong>Designated Port</strong>, escolhida pela melhor informação de caminho para a root anunciada naquele segmento.</li>
+<li>Caminhos redundantes que criariam um ciclo ficam sem encaminhar tráfego de usuário naquela instância.</li>
+</ol>
+<p>Uma prioridade numericamente menor tem preferência. Com a extensão de sistema, a prioridade exibida inclui a identificação da VLAN: uma prioridade configurada de <code>4096</code> na VLAN 10 pode aparecer como <code>4106</code>. A configuração da prioridade da bridge usa múltiplos de 4096.</p>
+<p><strong>[Atenção]</strong> A eleição da root não depende da velocidade dos links. O custo é usado na escolha dos caminhos depois de identificar a root. Também não se deve resumir todo desempate a “menor porta local”: a informação recebida na BPDU e a identificação do emissor participam da decisão.</p>
+<h3 id="12-papel-estado-e-tipo-de-porta-sao-conceitos-diferentes">1.2 Papel, estado e tipo de porta são conceitos diferentes<a class="headerlink" href="#12-papel-estado-e-tipo-de-porta-sao-conceitos-diferentes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Exemplos</th>
+<th>O que representa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Papel (<em>role</em>)</td>
+<td>Root, Designated, Alternate, Backup</td>
+<td>A função da porta na árvore de uma instância</td>
+</tr>
+<tr>
+<td>Estado (<em>state</em>)</td>
+<td>Discarding, Learning, Forwarding</td>
+<td>O que a porta pode fazer com os quadros</td>
+</tr>
+<tr>
+<td>Tipo NX-OS</td>
+<td>Edge, Network, Normal</td>
+<td>O comportamento administrativo adequado ao dispositivo conectado</td>
+</tr>
+</tbody>
+</table>
+<p>No RSTP, <strong>Discarding</strong> não encaminha quadros de usuário nem aprende seus endereços MAC; <strong>Learning</strong> aprende MACs, mas ainda não encaminha esses quadros; <strong>Forwarding</strong> aprende e encaminha. Saídas do NX-OS podem apresentar <code>BLK</code>/Blocking para portas sem encaminhamento e identificar portas desabilitadas separadamente.</p>
+<p>A <strong>Alternate Port</strong> oferece outro caminho para a root. A <strong>Backup Port</strong> é uma redundância para uma Designated Port no mesmo segmento compartilhado; não é sinônimo de qualquer segundo uplink. Uma porta bloqueada pelo STP não está necessariamente em <code>err-disabled</code>: ela continua participando do controle STP conforme seu papel e os mecanismos habilitados.</p>
+<h2 id="2-rstp-pvst-e-rapid-pvst">2. RSTP, PVST+ e Rapid PVST+<a class="headerlink" href="#2-rstp-pvst-e-rapid-pvst" title="Permanent link">&para;</a></h2>
+<h3 id="21-rstp-rapid-spanning-tree-protocol">2.1 RSTP — Rapid Spanning Tree Protocol<a class="headerlink" href="#21-rstp-rapid-spanning-tree-protocol" title="Permanent link">&para;</a></h3>
+<ul>
+<li>O <strong>RSTP (IEEE 802.1w)</strong> introduz mecanismos de convergência mais rápida do que o STP clássico (IEEE 802.1D).</li>
+<li>As anotações salientam a <strong>interoperabilidade</strong> com switches que utilizam STP não rápido.</li>
+<li>Quando um equipamento com RSTP encontra BPDUs legadas numa porta, pode operar nessa ligação em modo compatível com o STP clássico.</li>
+</ul>
+<p><strong>[Atenção]</strong> A compatibilidade com 802.1D não significa que toda a rede mantenha os tempos de convergência rápida: o segmento que interopera com STP legado fica sujeito às limitações desse protocolo.</p>
+<h3 id="22-pvst-per-vlan-spanning-tree-plus">2.2 PVST+ — Per-VLAN Spanning Tree Plus<a class="headerlink" href="#22-pvst-per-vlan-spanning-tree-plus" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Mantém <strong>uma instância de Spanning Tree por VLAN</strong>.</li>
+<li>As anotações associam o PVST+ ao STP clássico 802.1D.</li>
+</ul>
+<h3 id="23-rapid-pvst">2.3 Rapid PVST+<a class="headerlink" href="#23-rapid-pvst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Combina a lógica <strong>por VLAN</strong> do PVST+ com a <strong>convergência rápida</strong> do RSTP.</li>
+<li>É apresentado nas anotações como o <strong>modo STP padrão dos switches Cisco Nexus</strong> abordados no curso.</li>
+<li>Permite topologias STP distintas para VLANs diferentes, incluindo diferentes Root Bridges.</li>
+</ul>
+<h3 id="24-por-que-a-convergencia-e-rapida">2.4 Por que a convergência é rápida<a class="headerlink" href="#24-por-que-a-convergencia-e-rapida" title="Permanent link">&para;</a></h3>
+<p><strong>[Complemento do livro]</strong> Em links ponto a ponto, o mecanismo <strong>proposal/agreement</strong> permite negociar uma transição rápida e sincronizar a topologia antes de encaminhar. Uma porta Alternate pode substituir o caminho perdido, e portas Edge entram diretamente em Forwarding.</p>
+<p>Isso não significa convergência instantânea em qualquer cenário: enlaces compartilhados, equipamentos legados e o modo de detecção da falha afetam o resultado. Portas full-duplex são normalmente consideradas ponto a ponto; half-duplex, compartilhadas.</p>
+<p>Mudanças de topologia exigem atualizar o aprendizado MAC nas portas afetadas da instância. Uma porta que continua operacionalmente Edge não gera uma mudança de topologia apenas por subir ou descer. <strong>Isso não significa que ela nunca envie BPDUs</strong>: Edge não equivale a BPDU Filter.</p>
+<h3 id="25-rapid-pvst-versus-mst">2.5 Rapid PVST+ versus MST<a class="headerlink" href="#25-rapid-pvst-versus-mst" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Rapid PVST+</th>
+<th>MST</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organização</td>
+<td>Uma instância por VLAN</td>
+<td>VLANs associadas a instâncias MST</td>
+</tr>
+<tr>
+<td>Convergência</td>
+<td>Baseada em RSTP</td>
+<td>Baseada em RSTP</td>
+</tr>
+<tr>
+<td>Utilização</td>
+<td>Controle independente por VLAN</td>
+<td>Redução do número de instâncias em ambientes com muitas VLANs</td>
+</tr>
+</tbody>
+</table>
+<p>As anotações indicam que os Nexus suportam <strong>Rapid PVST+ e MST</strong>, mas <strong>não executam ambos como modo STP global simultaneamente</strong>.</p>
+<p><strong>[Complemento]</strong> A escolha depende da escala e dos requisitos de interoperabilidade da rede.</p>
+<h2 id="3-tipos-de-portas-stp-no-nx-os">3. Tipos de portas STP no NX-OS<a class="headerlink" href="#3-tipos-de-portas-stp-no-nx-os" title="Permanent link">&para;</a></h2>
+<h3 id="31-edge-port-antigo-portfast">3.1 Edge Port (antigo PortFast)<a class="headerlink" href="#31-edge-port-antigo-portfast" title="Permanent link">&para;</a></h3>
+<p>A porta <strong>Edge</strong> destina-se normalmente a um dispositivo final, como PC ou servidor.</p>
+<ul>
+<li>Entra rapidamente em <strong>Forwarding</strong>, sem aguardar a convergência tradicional.</li>
+<li>Pode ser configurada em interface <strong>access</strong> ou <strong>trunk</strong>.</li>
+<li><strong>Não desativa o STP:</strong> BPDUs continuam a ser relevantes para a proteção da topologia.</li>
+<li>Se receber uma BPDU e não houver BPDU Guard a desativá-la, a porta deixa de funcionar operacionalmente como Edge e passa ao comportamento STP normal.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Nexus ── Ethernet1/10 (Edge) ── Servidor
+</span></code></pre></div>
+<p><strong>[Atenção]</strong> Configurar uma ligação entre switches como Edge pode criar riscos, sobretudo se forem adicionados mecanismos que impeçam a receção de BPDUs.</p>
+<p><strong>[Complemento]</strong> O tipo <strong>normal</strong> é o padrão no contexto NX-OS do livro. O tipo <strong>network</strong> destina-se a ligações entre switches e permite Bridge Assurance, quando habilitado globalmente. Configurar <code>network</code> numa porta de host pode bloquear o tráfego pela ausência das BPDUs esperadas.</p>
+<p>Para um host que transporta várias VLANs, o NX-OS possui a configuração <code>spanning-tree port type edge trunk</code>. Ela se aplica a um trunk para um dispositivo final adequado, não a um uplink convencional entre switches.</p>
+<h2 id="4-extensoes-e-mecanismos-de-protecao">4. Extensões e mecanismos de proteção<a class="headerlink" href="#4-extensoes-e-mecanismos-de-protecao" title="Permanent link">&para;</a></h2>
+<h3 id="41-bpdu-guard">4.1 BPDU Guard<a class="headerlink" href="#41-bpdu-guard" title="Permanent link">&para;</a></h3>
+<p><strong>Objetivo:</strong> proteger uma porta que <strong>não deveria receber BPDUs</strong>, como uma Edge ligada a um dispositivo final.</p>
+<ul>
+<li>Se a porta protegida receber uma BPDU, entra em <strong>err-disabled</strong>.</li>
+<li>A recuperação pode exigir intervenção administrativa ou ocorrer por um mecanismo de <strong>errdisable recovery</strong>, se configurado.</li>
+<li>Pode ser habilitado globalmente para portas Edge operacionais ou individualmente.</li>
+<li>As anotações registam que o <strong>BPDU Guard global vem desativado por padrão</strong>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Nexus ── Edge + BPDU Guard ── PC
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>                 │
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>                 └─ Se receber BPDU → err-disabled
+</span></code></pre></div>
+<p><strong>Ponto de prova:</strong> <strong>Edge não implica BPDU Guard ativo</strong>.</p>
+<h3 id="42-bpdu-filter">4.2 BPDU Filter<a class="headerlink" href="#42-bpdu-filter" title="Permanent link">&para;</a></h3>
+<p><strong>Objetivo:</strong> controlar a troca de BPDUs. BPDU Filter <strong>não é apenas um filtro de recebimento</strong>: ele também atua no <strong>envio</strong>. Seu comportamento depende de ser configurado globalmente ou explicitamente na interface.</p>
+<p>Sem o filtro, portas Edge também podem enviar BPDUs. Configurar Edge não equivale a suprimir essas mensagens.</p>
+<table>
+<thead>
+<tr>
+<th>Escopo</th>
+<th>Envio de BPDUs</th>
+<th>Recebimento de BPDUs</th>
+<th>Reação ao chegar uma BPDU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Global, aplicado a interfaces operacionalmente Edge</strong></td>
+<td><strong>Filtra o envio regular</strong> enquanto a porta permanece operacionalmente Edge</td>
+<td><strong>Não impede o recebimento</strong>; a BPDU continua sendo considerada pelo STP</td>
+<td>A porta perde o status operacional Edge, deixa de aplicar o filtro e retoma o comportamento STP normal, inclusive o envio de BPDUs</td>
+</tr>
+<tr>
+<td><strong>Explícito por interface</strong></td>
+<td><strong>Impede o envio</strong></td>
+<td><strong>Ignora as BPDUs recebidas</strong>, impedindo seu processamento pelo STP</td>
+<td><strong>Não retira o filtro nem provoca a passagem de Edge para STP normal em resposta à BPDU</strong>; a filtragem continua ativa</td>
+</tr>
+</tbody>
+</table>
+<h4 id="global-filtra-o-envio-mas-mantem-o-recebimento">Global: filtra o envio, mas mantém o recebimento<a class="headerlink" href="#global-filtra-o-envio-mas-mantem-o-recebimento" title="Permanent link">&para;</a></h4>
+<p>Com <code>spanning-tree port type edge bpdufilter default</code>, o filtro suprime a <strong>transmissão regular</strong> de BPDUs nas interfaces operacionalmente Edge, sem impedir que recebam BPDUs.</p>
+<p>Se chegar uma BPDU, ela é processada: a interface deixa de ser operacionalmente Edge e o filtro global deixa de se aplicar. A porta volta ao comportamento STP normal. Essa mudança operacional <strong>não remove o comando Edge da configuração</strong>.</p>
+<h4 id="por-interface-filtra-nos-dois-sentidos-sem-retorno-automatico">Por interface: filtra nos dois sentidos, sem retorno automático<a class="headerlink" href="#por-interface-filtra-nos-dois-sentidos-sem-retorno-automatico" title="Permanent link">&para;</a></h4>
+<p>Com <code>spanning-tree bpdufilter enable</code>, o filtro é <strong>bidirecional</strong>: a interface <strong>não envia BPDUs e ignora as que chegam</strong>, independentemente do tipo de porta.</p>
+<p>Se estiver configurada como Edge, <strong>não muda para STP normal ao receber uma BPDU</strong>, pois a mensagem é ignorada. Ao contrário do filtro global, não existe essa retirada automática do filtro como resposta à recepção.</p>
+<p><strong>[Atenção]</strong> “Impedir o recebimento”, neste contexto, significa <strong>ignorar a BPDU recebida, sem processá-la no STP</strong>; não significa impedir que o sinal ou o quadro chegue fisicamente à interface. Essa supressão nos dois sentidos pode impedir a detecção de caminhos redundantes e provocar loops de camada 2.</p>
+<p><strong>Para memorizar:</strong> global = <strong>filtra envio regular, permite receber e reagir</strong>; explícito por interface = <strong>filtra envio e recebimento, sem retornar automaticamente ao STP normal</strong>.</p>
+<h3 id="43-root-guard">4.3 Root Guard<a class="headerlink" href="#43-root-guard" title="Permanent link">&para;</a></h3>
+<p><strong>Objetivo:</strong> impedir que uma porta passe a ser caminho para uma Root Bridge inesperada.</p>
+<ul>
+<li>Se receber uma <strong>BPDU superior</strong> que levaria à alteração indesejada da eleição de root, entra em estado <strong>root-inconsistent</strong>.</li>
+<li>Enquanto estiver nesse estado, não encaminha tráfego.</li>
+<li>Quando deixam de chegar as BPDUs superiores, pode voltar automaticamente ao funcionamento normal.</li>
+</ul>
+<p><strong>Exemplo:</strong> proteger uma ligação de distribuição/acesso contra um switch não autorizado que anuncia prioridade STP mais baixa.</p>
+<h3 id="44-links-unidirecionais-e-perda-de-bpdus">4.4 Links unidirecionais e perda de BPDUs<a class="headerlink" href="#44-links-unidirecionais-e-perda-de-bpdus" title="Permanent link">&para;</a></h3>
+<p>As anotações explicam que uma ligação aparentemente ativa pode deixar de transportar tráfego numa das direções. Se BPDUs deixarem de chegar a uma porta que dependia delas para permanecer bloqueada, a topologia pode tornar-se vulnerável a loops.</p>
+<p>São estudados três mecanismos relacionados:</p>
+<ol>
+<li><strong>Loop Guard</strong></li>
+<li><strong>Bridge Assurance</strong></li>
+<li><strong>UDLD (Unidirectional Link Detection)</strong></li>
+</ol>
+<h3 id="45-loop-guard">4.5 Loop Guard<a class="headerlink" href="#45-loop-guard" title="Permanent link">&para;</a></h3>
+<p><strong>Objetivo:</strong> evitar que uma porta STP que depende da receção de BPDUs passe indevidamente a encaminhar tráfego quando essas BPDUs desaparecem.</p>
+<ul>
+<li>Protege especialmente portas com papel <strong>Root</strong> ou <strong>Alternate</strong>, que dependem das BPDUs recebidas para manter a decisão de topologia. Quando deixam de recebê-las nas condições monitoradas, a instância afetada pode entrar em <strong>loop-inconsistent</strong>.</li>
+<li>A porta permanece bloqueada até as BPDUs voltarem.</li>
+<li>As anotações indicam que a configuração global do Loop Guard é <strong>desativada por padrão</strong>.</li>
+</ul>
+<p><strong>[Atenção]</strong> Root Guard e Loop Guard não devem ser configurados simultaneamente na mesma interface: o primeiro mantém a porta como Designated, enquanto o segundo protege papéis que dependem de BPDUs recebidas. Loop Guard não é um detetor genérico de ausência de BPDUs em qualquer porta ativa; aplica-se aos papéis/condições STP em que a perda de BPDUs poderia provocar uma transição perigosa para Forwarding.</p>
+<h3 id="46-bridge-assurance">4.6 Bridge Assurance<a class="headerlink" href="#46-bridge-assurance" title="Permanent link">&para;</a></h3>
+<p><strong>Objetivo:</strong> verificar continuamente a participação STP de ambas as extremidades de uma ligação entre switches.</p>
+<ul>
+<li>Aplicável a <strong>Rapid PVST+ e MST</strong>.</li>
+<li>Utilizado em <strong>portas STP do tipo network</strong>, em ligações ponto a ponto.</li>
+<li>Ambas as extremidades devem suportar e utilizar Bridge Assurance, com portas do tipo <code>network</code> e configuração compatível.</li>
+<li>Com Bridge Assurance, os dispositivos trocam BPDUs independentemente do papel STP; a ausência de BPDUs esperadas pode bloquear a porta.</li>
+<li>As anotações registam que, no contexto NX-OS estudado, o <strong>Bridge Assurance está ativo por padrão</strong> e só pode ser desativado globalmente.</li>
+</ul>
+<p><strong>Orientação das anotações pessoais:</strong> utilizar <strong>Bridge Assurance em vez de Loop Guard</strong> nas ligações apropriadas; não utilizar os dois mecanismos simultaneamente na mesma ligação.</p>
+<p><strong>[Atenção]</strong> Ligar uma porta <code>network</code> com Bridge Assurance a um equipamento que não o suporta ou não o utiliza pode provocar bloqueio da ligação.</p>
+<h3 id="47-udld-unidirectional-link-detection">4.7 UDLD — Unidirectional Link Detection<a class="headerlink" href="#47-udld-unidirectional-link-detection" title="Permanent link">&para;</a></h3>
+<p><strong>Objetivo:</strong> identificar falhas de comunicação <strong>unidirecional</strong> num enlace.</p>
+<ul>
+<li>Utiliza mensagens UDLD para verificar a comunicação entre as duas extremidades.</li>
+<li>Se o enlace não passar nas verificações esperadas, pode ser sinalizado como unidirecional.</li>
+<li>Conforme o modo de operação, o UDLD pode colocar a interface em <strong>err-disabled</strong>.</li>
+<li>Requer suporte adequado nas duas extremidades.</li>
+<li>A funcionalidade UDLD está globalmente desabilitada no contexto do livro. Os padrões por interface dependem do meio físico; por isso, “desativado por padrão” não deve ser interpretado como uma regra única para todas as portas após habilitar a funcionalidade.</li>
+</ul>
+<p><strong>[Complemento]</strong> No modo <strong>normal</strong>, uma falha comprovadamente unidirecional pode desabilitar a porta; uma perda de vizinhança sem confirmação pode deixar a condição indeterminada. O modo <strong>agressivo</strong> acrescenta tentativas de restabelecer a comunicação quando o vizinho deixa de responder e pode desabilitar a interface após essas tentativas falharem. É necessário distinguir “não ouvi um vizinho” de “comprovei comunicação em apenas um sentido”.</p>
+<p><strong>[Atenção — precisão técnica]</strong> UDLD opera como mecanismo de deteção de vizinhança em camada 2, complementando as indicações de estado físico da camada 1. Nem toda ausência de resposta implica necessariamente <code>err-disabled</code> em todos os modos; o comportamento depende do modo configurado.</p>
+<p><strong>Orientação das anotações pessoais:</strong> combinar <strong>UDLD e Bridge Assurance</strong> em ligações entre switches, quando suportados.</p>
+<h2 id="5-comparativo-das-protecoes">5. Comparativo das proteções<a class="headerlink" href="#5-comparativo-das-protecoes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Problema que procura evitar</th>
+<th>Reação típica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Edge</strong></td>
+<td>Atraso desnecessário de convergência em portas de hosts</td>
+<td>Entra rapidamente em Forwarding</td>
+</tr>
+<tr>
+<td><strong>BPDU Guard</strong></td>
+<td>Switch inesperado numa porta Edge</td>
+<td><code>err-disabled</code> ao receber BPDU</td>
+</tr>
+<tr>
+<td><strong>BPDU Filter</strong></td>
+<td>Troca de BPDUs onde ela precisa ser suprimida</td>
+<td>Filtra BPDUs; <strong>pode aumentar o risco de loop</strong></td>
+</tr>
+<tr>
+<td><strong>Root Guard</strong></td>
+<td>Root Bridge inesperada</td>
+<td><code>root-inconsistent</code></td>
+</tr>
+<tr>
+<td><strong>Loop Guard</strong></td>
+<td>Perda de BPDUs que permitiria encaminhamento indevido</td>
+<td><code>loop-inconsistent</code></td>
+</tr>
+<tr>
+<td><strong>Bridge Assurance</strong></td>
+<td>Falha de participação STP em enlace entre switches</td>
+<td>Bloqueio por inconsistência de Bridge Assurance</td>
+</tr>
+<tr>
+<td><strong>UDLD</strong></td>
+<td>Comunicação unidirecional</td>
+<td>Detecção e, conforme o modo, desativação da interface</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-comandos-uteis-cisco-nx-os">6. Comandos úteis — Cisco NX-OS<a class="headerlink" href="#6-comandos-uteis-cisco-nx-os" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>[Complemento prático]</strong> Os comandos abaixo são uma referência para laboratório, não uma transcrição das anotações manuscritas. A disponibilidade e a sintaxe devem ser confirmadas para a versão/plataforma NX-OS em utilização.</p>
+</blockquote>
+<h3 id="61-configuracao">6.1 Configuração<a class="headerlink" href="#61-configuracao" title="Permanent link">&para;</a></h3>
+<p><strong>Ativar Rapid PVST+:</strong></p>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>configure terminal
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>spanning-tree mode rapid-pvst
+</span></code></pre></div>
+<p><strong>[Atenção]</strong> Esse é o modo padrão no contexto do livro. Mudar o modo global reinicia as instâncias STP e pode interromper o tráfego; confirme o modo atual antes de alterar.</p>
+<p><strong>Definir a Root Bridge de uma VLAN:</strong></p>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>spanning-tree vlan 10 root primary
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>! Alternativa com prioridade explícita (múltiplos de 4096):
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>spanning-tree vlan 20 priority 4096
+</span></code></pre></div>
+<p><strong>Configurar uma porta de host com Edge e BPDU Guard:</strong></p>
+<div class="highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>interface ethernet1/10
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  description HOST
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  switchport
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>  switchport mode access
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>  spanning-tree port type edge
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>  spanning-tree bpduguard enable
+</span></code></pre></div>
+<p><strong>Ativar BPDU Guard globalmente nas portas Edge operacionais:</strong></p>
+<div class="highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>spanning-tree port type edge bpduguard default
+</span></code></pre></div>
+<p><strong>BPDU Filter global — somente com justificativa:</strong></p>
+<div class="highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>spanning-tree port type edge bpdufilter default
+</span></code></pre></div>
+<p><strong>BPDU Filter explícito na interface — evitar sem necessidade específica:</strong></p>
+<div class="highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>interface ethernet1/10
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  spanning-tree bpdufilter enable
+</span></code></pre></div>
+<p><strong>Porta trunk para um host que precisa de várias VLANs:</strong></p>
+<div class="highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>interface ethernet1/11
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  description HOST-TRUNK
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  switchport
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>  switchport mode trunk
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>  spanning-tree port type edge trunk
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>  spanning-tree bpduguard enable
+</span></code></pre></div>
+<p><strong>Porta entre switches, adequada para Bridge Assurance quando suportado:</strong></p>
+<div class="highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>interface ethernet1/1
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  description UPLINK-SWITCH
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  switchport
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  switchport mode trunk
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>  spanning-tree port type network
+</span></code></pre></div>
+<p><strong>Root Guard em porta apropriada:</strong></p>
+<div class="highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>interface ethernet1/20
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>  spanning-tree guard root
+</span></code></pre></div>
+<p><strong>Loop Guard global (alternativa de proteção conforme a topologia):</strong></p>
+<div class="highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>spanning-tree loopguard default
+</span></code></pre></div>
+<p><strong>UDLD — exemplo de modo agressivo:</strong></p>
+<div class="highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>configure terminal
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>feature udld
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>interface ethernet1/1
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>  udld enable
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>  udld aggressive
+</span></code></pre></div>
+<p>Exemplo por interface para uma porta compatível, baseado no guia de interfaces Nexus 9000. Ajuste o escopo ao meio físico e à versão: a configuração global de modo agressivo e os padrões de habilitação de fibra e cobre não são intercambiáveis.</p>
+<p><strong>[Atenção]</strong> A configuração de UDLD varia com o tipo de interface e plataforma. Não aplicar cegamente em produção.</p>
+<h3 id="62-verificacao">6.2 Verificação<a class="headerlink" href="#62-verificacao" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>show spanning-tree</code></td>
+<td>Visualizar instâncias, papéis e estados STP</td>
+</tr>
+<tr>
+<td><code>show spanning-tree vlan 10</code></td>
+<td>Verificar a topologia da VLAN 10</td>
+</tr>
+<tr>
+<td><code>show spanning-tree root</code></td>
+<td>Identificar as Root Bridges</td>
+</tr>
+<tr>
+<td><code>show spanning-tree summary</code></td>
+<td>Resumo operacional do STP</td>
+</tr>
+<tr>
+<td><code>show running-config spanning-tree</code></td>
+<td>Conferir as opções STP configuradas</td>
+</tr>
+<tr>
+<td><code>show spanning-tree pathcost method</code></td>
+<td>Identificar o método de custo em uso</td>
+</tr>
+<tr>
+<td><code>show spanning-tree interface ethernet1/1 detail</code></td>
+<td>Examinar STP numa interface</td>
+</tr>
+<tr>
+<td><code>show spanning-tree inconsistentports</code></td>
+<td>Identificar portas bloqueadas por inconsistências</td>
+</tr>
+<tr>
+<td><code>show interface ethernet1/1</code></td>
+<td>Verificar estado e contadores da interface</td>
+</tr>
+<tr>
+<td><code>show udld ethernet1/1</code></td>
+<td>Verificar UDLD na interface, quando suportado</td>
+</tr>
+<tr>
+<td><code>show logging logfile</code></td>
+<td>Consultar eventos e mensagens de diagnóstico</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-troubleshooting-o-que-procurar">6.3 Troubleshooting: o que procurar<a class="headerlink" href="#63-troubleshooting-o-que-procurar" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Hipótese</th>
+<th>Verificações iniciais</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Porta de servidor em <code>err-disabled</code></td>
+<td>BPDU Guard recebeu BPDU</td>
+<td><code>show interface</code>, logs, configuração Edge/Guard</td>
+</tr>
+<tr>
+<td>Porta em <code>root-inconsistent</code></td>
+<td>Root Guard recebeu BPDU superior</td>
+<td><code>show spanning-tree inconsistentports</code>, verificar root anunciada</td>
+</tr>
+<tr>
+<td>Porta em <code>loop-inconsistent</code></td>
+<td>Loop Guard deixou de receber BPDUs</td>
+<td>Estado STP, vizinho, integridade do enlace</td>
+</tr>
+<tr>
+<td>Uplink bloqueado inesperadamente</td>
+<td>Bridge Assurance incompatível/ausente no outro extremo</td>
+<td>Tipo de porta STP, estado do vizinho, BPDUs</td>
+</tr>
+<tr>
+<td>Interface desativada por UDLD</td>
+<td>Suspeita de enlace unidirecional</td>
+<td>Estado UDLD, fibra/transceiver, logs</td>
+</tr>
+<tr>
+<td>Instabilidade ou MAC flapping</td>
+<td>Possível loop de camada 2</td>
+<td>Topologia, STP por VLAN, BPDU Filter, logs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-cenarios-de-laboratorio">7. Cenários de laboratório<a class="headerlink" href="#7-cenarios-de-laboratorio" title="Permanent link">&para;</a></h2>
+<h3 id="laboratorio-a-edge-e-bpdu-guard">Laboratório A — Edge e BPDU Guard<a class="headerlink" href="#laboratorio-a-edge-e-bpdu-guard" title="Permanent link">&para;</a></h3>
+<p><strong>Objetivo:</strong> verificar que uma porta Edge não implica automaticamente BPDU Guard.</p>
+<ol>
+<li>Configurar uma porta Edge para um host.</li>
+<li>Verificar o estado STP.</li>
+<li>Habilitar BPDU Guard.</li>
+<li>Num ambiente isolado, ligar um switch que envie BPDUs.</li>
+<li>Confirmar a transição para <code>err-disabled</code> e analisar os logs.</li>
+</ol>
+<h3 id="laboratorio-b-root-guard">Laboratório B — Root Guard<a class="headerlink" href="#laboratorio-b-root-guard" title="Permanent link">&para;</a></h3>
+<p><strong>Objetivo:</strong> impedir que um switch de acesso assuma o papel de Root Bridge.</p>
+<ol>
+<li>Definir a root esperada para a VLAN 10.</li>
+<li>Habilitar Root Guard na porta apropriada.</li>
+<li>Fazer o switch vizinho anunciar uma prioridade superior na eleição (valor numérico menor).</li>
+<li>Observar <code>root-inconsistent</code> e a recuperação após corrigir a prioridade.</li>
+</ol>
+<h3 id="laboratorio-c-loop-guard-bridge-assurance-e-udld">Laboratório C — Loop Guard, Bridge Assurance e UDLD<a class="headerlink" href="#laboratorio-c-loop-guard-bridge-assurance-e-udld" title="Permanent link">&para;</a></h3>
+<p><strong>Objetivo:</strong> comparar o problema que cada mecanismo resolve.</p>
+<ol>
+<li>Montar dois ou três switches em laboratório isolado.</li>
+<li>Observar papéis STP e fluxo de BPDUs.</li>
+<li>Estudar um cenário de perda de BPDUs, sem provocar loops na rede doméstica.</li>
+<li>Verificar o efeito do tipo de porta <code>network</code> e dos requisitos de Bridge Assurance.</li>
+<li>Comparar o papel do UDLD na deteção de ligações unidirecionais.</li>
+</ol>
+<p><strong>[Atenção]</strong> A simulação de falhas unidirecionais e de alguns estados STP depende das funcionalidades suportadas pela imagem NX-OS no CML; certos testes podem exigir equipamentos físicos ou uma abordagem demonstrativa.</p>
+<h2 id="8-checklist-de-revisao">8. Checklist de revisão<a class="headerlink" href="#8-checklist-de-revisao" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar a diferença entre STP clássico, RSTP, PVST+ e Rapid PVST+.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar por que Rapid PVST+ mantém uma instância por VLAN.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Distinguir eleição da root e escolha do caminho até ela.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Diferenciar papel, estado e tipo de porta.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar proposal/agreement e o papel de uma Alternate Port.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Identificar o comportamento de uma porta Edge quando recebe uma BPDU.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Diferenciar <strong>BPDU Guard</strong> de <strong>BPDU Filter</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar por que o BPDU Filter por interface pode causar loops.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar o estado <code>root-inconsistent</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar o estado <code>loop-inconsistent</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Identificar os requisitos de Bridge Assurance.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Diferenciar Bridge Assurance, Loop Guard e UDLD.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Executar os principais comandos de verificação e interpretar os resultados.</li>
+</ul>
+<h2 id="9-fontes-e-escopo">9. Fontes e escopo<a class="headerlink" href="#9-fontes-e-escopo" title="Permanent link">&para;</a></h2>
+<p><strong>Assuntos conferidos nas anotações pessoais:</strong></p>
+<ul>
+<li><strong>Páginas 2–3:</strong> RSTP, PVST+, Rapid PVST+, MST e interoperabilidade.</li>
+<li><strong>Páginas 4–5:</strong> extensões STP e Edge Port.</li>
+<li><strong>Páginas 5–7:</strong> BPDU Guard, BPDU Filter e Root Guard.</li>
+<li><strong>Páginas 7–9:</strong> enlaces unidirecionais, Loop Guard e Bridge Assurance.</li>
+<li><strong>Páginas 10–11:</strong> Bridge Assurance e UDLD, incluindo a recomendação de utilização conjunta.</li>
+</ul>
+<p><strong>Referência principal:</strong> Somit Maloo, Iskren Nikolov e Firas Ahmed. <em>CCNP and CCIE Data Center Core DCCOR 350-601 Official Cert Guide</em>, 2ª edição, Cisco Press, ©2024, ISBN 978-0-13-822808-8. Capítulo 2: STP Topology, STP Port Types, STP Extensions, Rapid PVST+, Rapid PVST+ Ports e Spanning Tree Configurations and Verifications, páginas impressas <strong>93–108</strong> (páginas <strong>139–154 do PDF pessoal</strong>).</p>
+<p><strong>Consulta complementar de comandos:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x/m_configuring_basic_interface_parameters_93x.html">Cisco Nexus 9000 NX-OS Interfaces Configuration Guide, Release 10.6(x) — Basic Interface Parameters / UDLD</a>.</p>
+<blockquote>
+<p><strong>Nota editorial:</strong> resumo autoral revisado a partir das anotações pessoais e do livro. Os exemplos de configuração e laboratórios não foram executados nesta revisão. Sintaxe, padrões e disponibilidade de recursos devem ser conferidos na plataforma e versão utilizadas; nenhuma conclusão de prática é inferida desta revisão textual.</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Weslley Silva &copy; 2025
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/weslleycsil" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://linkedin.com/in/weslleycsil" target="_blank" rel="noopener" title="linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": [], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

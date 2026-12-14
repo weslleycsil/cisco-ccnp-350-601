@@ -1,0 +1,1592 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guia de Estudos CCNP DCCOR 350-601">
+      
+      
+        <meta name="author" content="Weslley Silva">
+      
+      
+        <link rel="canonical" href="https://infra.expert/cisco-ccnp-350-601/dccor/Network/1.2/virtual-port-channels/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>DCCOR 350-601 — Virtual Port Channels (vPC) - Guia de Estudos CCNP DCCOR 350-601</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+3:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans 3";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/reading.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dccor-350-601-virtual-port-channels-vpc" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../../../.." title="Guia de Estudos CCNP DCCOR 350-601" class="md-header__button md-logo" aria-label="Guia de Estudos CCNP DCCOR 350-601" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Guia de Estudos CCNP DCCOR 350-601
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DCCOR 350-601 — Virtual Port Channels (vPC)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1M8 13h8v-2H8zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 0 0 5-5 5 5 0 0 0-5-5"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5M7 15a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/weslleycsil/cisco-ccnp-350-601" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    weslleycsil/cisco-ccnp-350-601
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Guia de Estudos CCNP DCCOR 350-601" class="md-nav__button md-logo" aria-label="Guia de Estudos CCNP DCCOR 350-601" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Guia de Estudos CCNP DCCOR 350-601
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/weslleycsil/cisco-ccnp-350-601" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    weslleycsil/cisco-ccnp-350-601
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planejamento
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Planejamento
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../progress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acompanhamento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Revisão CCNA Data Center
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Revisão CCNA Data Center
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../revisao-ccna-dc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DCICN 640-911
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DCICN 640-911
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../revisao-ccna-dc/640-911/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introdução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../revisao-ccna-dc/640-911/modelos-de-rede/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelos de rede
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../revisao-ccna-dc/640-911/enderecamento-ipv4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Endereçamento IPv4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../revisao-ccna-dc/640-911/servicos-de-rede/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serviços de rede
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estudos DCCOR
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Estudos DCCOR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blueprint/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blueprint da prova
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switching
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Switching
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spanning-tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spanning Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../port-channels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Port Channels e LACP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tecnologias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Por tecnologia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-qual-problema-o-vpc-resolve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Qual problema o vPC resolve?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-componentes-e-topologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Componentes e topologia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-peer-link-e-peer-keepalive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Peer-link e peer-keepalive
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Peer-link e peer-keepalive">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-peer-link-sincronizacao-e-trafego-entre-peers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Peer-link: sincronização e tráfego entre peers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-keepalive-verificar-a-disponibilidade-do-peer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Keepalive: verificar a disponibilidade do peer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-primary-secondary-e-lacp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Primary, secondary e LACP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-encaminhamento-e-prevencao-de-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Encaminhamento e prevenção de loops
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Encaminhamento e prevenção de loops">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-preferencia-por-saida-local" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Preferência por saída local
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-o-stp-continua-necessario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 O STP continua necessário
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-consistencia-entre-os-peers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Consistência entre os peers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-comportamento-diante-de-falhas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Comportamento diante de falhas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-peer-gateway-peer-switch-e-sincronizacao-arp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Peer-gateway, peer-switch e sincronização ARP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Peer-gateway, peer-switch e sincronização ARP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-existe-vpc-de-camada-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Existe vPC de camada 3?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-e-a-expressao-layer-3-over-vpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 E a expressão “Layer 3 over vPC”?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-configuracao-e-verificacao-pontos-de-referencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Configuração e verificação — pontos de referência
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Configuração e verificação — pontos de referência">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-dominio-e-keepalive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Domínio e keepalive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-funcao-dos-canais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Função dos canais
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-o-que-verificar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 O que verificar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-checklist-de-revisao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Checklist de revisão
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-referencias-e-escopo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Referências e escopo
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="dccor-350-601-virtual-port-channels-vpc">DCCOR 350-601 — Virtual Port Channels (vPC)<a class="headerlink" href="#dccor-350-601-virtual-port-channels-vpc" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Objetivo de estudo:</strong> blueprint 1.2 — protocolos de switching; foco em vPC.<br />
+<strong>Referência principal:</strong> <em>CCNP and CCIE Data Center Core DCCOR 350-601 Official Cert Guide</em>, 2ª edição, capítulo 2, páginas impressas 122–139.<br />
+<strong>Base de elaboração:</strong> anotações pessoais de Virtual Port Channels, páginas 2–11, confrontadas com o livro.<br />
+<strong>Convenção:</strong> <strong>[Complemento do livro]</strong> desenvolve conceitos além das anotações; <strong>[Atenção]</strong> destaca distinções importantes.</p>
+</blockquote>
+<h2 id="1-qual-problema-o-vpc-resolve">1. Qual problema o vPC resolve?<a class="headerlink" href="#1-qual-problema-o-vpc-resolve" title="Permanent link">&para;</a></h2>
+<p>Um <a href="../port-channels/">Port Channel convencional</a> agrega vários cabos, mas continua dependente dos sistemas aos quais seus membros estão conectados. Se todos os links de um servidor terminarem no mesmo switch, a perda desse switch interrompe a conexão, mesmo que os cabos estejam íntegros.</p>
+<p>O <strong>Virtual Port Channel (vPC)</strong> permite distribuir uma agregação de camada 2 entre <strong>dois switches Nexus</strong>. Para o equipamento conectado, os links pertencem ao mesmo parceiro lógico de agregação. Esse equipamento pode ser um switch ou servidor com suporte à agregação compatível; não precisa executar vPC.</p>
+<p>Com os dois caminhos operacionais, ambos podem encaminhar tráfego. Isso permite aproveitar os links do agregado e oferece redundância de equipamento, além da redundância de cabos. A distribuição continua sujeita ao hashing: um fluxo não passa a utilizar a soma das velocidades de todos os membros.</p>
+<p><strong>[Atenção]</strong> Os peers mantêm <strong>planos de controle e gerenciamento independentes</strong>. A expressão “um único switch lógico” descreve a apresentação ao parceiro de agregação; não significa uma configuração única, um único processo de roteamento ou um único plano de controle para os dois Nexus.</p>
+<h2 id="2-componentes-e-topologia">2. Componentes e topologia<a class="headerlink" href="#2-componentes-e-topologia" title="Permanent link">&para;</a></h2>
+<p><img alt="Componentes do vPC: peers, domínio, peer-link, keepalive, member ports e orphan port" src="../images/vpc-componentes.png" /></p>
+<p><em>Diagrama fornecido pelo autor nas anotações de estudo; terminologia e representação de componentes Cisco.</em></p>
+<p><strong>Como ler:</strong> os dois switches centrais são os peers. O caminho superior pela rede de camada 3 representa o <strong>keepalive</strong>; a conexão entre os peers transporta controle e sincronização. Na parte inferior, o equipamento conectado aos dois peers utiliza um <strong>Port Channel convencional</strong> do seu ponto de vista. A <strong>orphan port</strong> atende uma conexão que não faz parte dessa agregação distribuída.</p>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>vPC peers</strong></td>
+<td>Os dois Nexus que oferecem a agregação distribuída</td>
+</tr>
+<tr>
+<td><strong>vPC domain</strong></td>
+<td>Agrupa o par e seus componentes; ambos usam o mesmo domain ID</td>
+</tr>
+<tr>
+<td><strong>vPC peer-link</strong></td>
+<td>Port Channel de camada 2 entre os peers; transporta sincronização, controle e tráfego de dados necessário</td>
+</tr>
+<tr>
+<td><strong>vPC peer-keepalive</strong></td>
+<td>Comunicação IP para verificar se o outro peer está vivo, importante para interpretar a perda do peer-link</td>
+</tr>
+<tr>
+<td><strong>vPC member port</strong></td>
+<td>Porta pertencente à parte local da agregação vPC, associada a um Port Channel com <code>vpc &lt;id&gt;</code></td>
+</tr>
+<tr>
+<td><strong>vPC</strong></td>
+<td>A agregação lógica cujos links estão distribuídos pelos dois peers</td>
+</tr>
+<tr>
+<td><strong>Orphan port / device</strong></td>
+<td>Conexão/dispositivo em uma VLAN do vPC, ligado a apenas um peer por uma interface ou canal que não integra o vPC</td>
+</tr>
+</tbody>
+</table>
+<p>Um domínio contém dois peers. Cada Nexus participa de um domínio vPC; isso não limita o domínio a um único agregado: vários vPCs podem atender diferentes equipamentos.</p>
+<p>O <strong>domain ID</strong>, o <strong>vPC ID</strong> e o <strong>número local do Port Channel</strong> têm funções distintas. Nos exemplos de configuração da seção 9, domínio 20 identifica o par, enquanto vPC 30 associa as duas partes da conexão ao dispositivo. O parceiro remoto mantém sua própria numeração local de Port Channel.</p>
+<h2 id="3-peer-link-e-peer-keepalive">3. Peer-link e peer-keepalive<a class="headerlink" href="#3-peer-link-e-peer-keepalive" title="Permanent link">&para;</a></h2>
+<h3 id="31-peer-link-sincronizacao-e-trafego-entre-peers">3.1 Peer-link: sincronização e tráfego entre peers<a class="headerlink" href="#31-peer-link-sincronizacao-e-trafego-entre-peers" title="Permanent link">&para;</a></h3>
+<p>O peer-link é um Port Channel trunk central para a operação do domínio. O <strong>Cisco Fabric Services over Ethernet (CFSoE)</strong> transporta informações de controle e sincronização entre os peers, incluindo informações de encaminhamento MAC, IGMP snooping e verificações de consistência.</p>
+<p>Ele também pode carregar tráfego de dados, como cópias de broadcast/multicast e tráfego destinado a dispositivos orphan. Se os peers oferecem serviços de camada 3, há ainda mensagens relacionadas a esses serviços.</p>
+<p><strong>[Atenção]</strong> Sincronizar estado e verificar consistência não significa copiar automaticamente toda a configuração. VLANs, trunks e demais parâmetros precisam ser configurados de maneira compatível nos dois Nexus.</p>
+<p>As VLANs usadas pelos vPCs precisam existir em ambos os peers e estar permitidas nos trunks correspondentes, inclusive no peer-link. O livro recomenda redundância física no peer-link e, no contexto estudado, pelo menos dois links de 10 Gbps em módulos distintos, quando disponíveis. Dimensionamento, interfaces e limites efetivos dependem da plataforma.</p>
+<h3 id="32-keepalive-verificar-a-disponibilidade-do-peer">3.2 Keepalive: verificar a disponibilidade do peer<a class="headerlink" href="#32-keepalive-verificar-a-disponibilidade-do-peer" title="Permanent link">&para;</a></h3>
+<p>O keepalive utiliza conectividade de <strong>camada 3</strong>, frequentemente por uma rede de gerenciamento ou VRF dedicada. Pode atravessar uma rede IP; não exige necessariamente um cabo direto entre os Nexus.</p>
+<p>Sua função é verificar a disponibilidade do peer, especialmente quando o peer-link falha. <strong>Não substitui o peer-link, não sincroniza as tabelas MAC e não transporta o tráfego dos usuários como caminho alternativo.</strong></p>
+<p>O caminho IP do keepalive deve ser independente do peer-link. Se ambos dependerem da mesma conexão, uma única falha remove a comunicação principal e a forma de verificar se o outro equipamento continua vivo.</p>
+<h2 id="4-primary-secondary-e-lacp">4. Primary, secondary e LACP<a class="headerlink" href="#4-primary-secondary-e-lacp" title="Permanent link">&para;</a></h2>
+<p>Os peers elegem os papéis <strong>primary</strong> e <strong>secondary</strong>. Na eleição, uma menor <code>role priority</code> tem preferência. A eleição é <strong>não preemptiva</strong>: o retorno de um equipamento com prioridade preferencial não implica que ele retome imediatamente o papel operacional de primary.</p>
+<p>Esses papéis coordenam controle e comportamento diante de falhas. <strong>Secondary não significa equipamento ocioso:</strong> em condições normais, os dois peers encaminham tráfego pelos seus membros do vPC.</p>
+<p>Para LACP, o par apresenta uma identidade comum de sistema ao equipamento conectado. É isso que permite reunir num mesmo agregado links que terminam em chassis diferentes. Apenas configurar o mesmo <code>channel-group</code> em dois Nexus independentes não produz esse resultado.</p>
+<p><strong>[Atenção]</strong> Prioridade de papel vPC, prioridade do sistema LACP e prioridade de bridge STP são parâmetros distintos. Ser vPC primary não torna automaticamente o equipamento root bridge nem HSRP active.</p>
+<h2 id="5-encaminhamento-e-prevencao-de-loops">5. Encaminhamento e prevenção de loops<a class="headerlink" href="#5-encaminhamento-e-prevencao-de-loops" title="Permanent link">&para;</a></h2>
+<h3 id="51-preferencia-por-saida-local">5.1 Preferência por saída local<a class="headerlink" href="#51-preferencia-por-saida-local" title="Permanent link">&para;</a></h3>
+<p>Quando existe uma saída local apropriada e operacional, o peer procura encaminhar por ela, evitando atravessar desnecessariamente o peer-link. Assim, o peer-link não precisa transportar todo o tráfego de cada vPC.</p>
+<p><strong>[Complemento do livro]</strong> A prevenção de loops inclui uma restrição importante: em operação normal, um quadro recebido pelo peer-link <strong>não é reenviado para um vPC que também tem o caminho correspondente disponível no outro peer</strong>. Isso evita que cópias retornem à rede por outro membro da mesma topologia.</p>
+<p>Considere um broadcast recebido pelo Nexus A: ele pode encaminhar uma cópia aos destinos locais e outra pelo peer-link. O Nexus B pode atender portas orphan locais, mas não deve reenviar uma cópia redundante pelos vPCs já atendidos pelo Nexus A.</p>
+<p>Não transforme essa regra em “tráfego recebido pelo peer-link nunca sai por vPC”. Existem situações de falha de membros nas quais o encaminhamento pelo peer-link é necessário para alcançar um destino. O estado dos links faz parte da decisão.</p>
+<h3 id="52-o-stp-continua-necessario">5.2 O STP continua necessário<a class="headerlink" href="#52-o-stp-continua-necessario" title="Permanent link">&para;</a></h3>
+<p>vPC permite utilizar os links do agregado sem que o STP bloqueie um deles apenas por terminarem em Nexus diferentes. Isso <strong>não elimina o STP</strong> nem protege qualquer ligação adicional contra loops.</p>
+<p>Na operação básica descrita no livro, o primary participa do envio de BPDUs nas conexões vPC; o secondary coordena informações pelo peer-link. Portas fora do vPC continuam exigindo análise normal de STP.</p>
+<p>O recurso opcional <strong>peer-switch</strong> permite apresentar o par como uma única raiz STP nas condições de topologia e configuração apropriadas, com ambos os peers gerando BPDUs. Deve ser configurado nos dois peers e acompanhado de prioridades STP coerentes. Ele não unifica seus planos de controle.</p>
+<h2 id="6-consistencia-entre-os-peers">6. Consistência entre os peers<a class="headerlink" href="#6-consistencia-entre-os-peers" title="Permanent link">&para;</a></h2>
+<p><strong>[Complemento do livro]</strong> Os dois Nexus precisam concordar sobre parâmetros que afetam a operação do vPC. Existem verificações globais, por interface e por VLAN.</p>
+<table>
+<thead>
+<tr>
+<th>Categoria</th>
+<th>Consequência geral da inconsistência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type 1</strong></td>
+<td>Pode suspender o vPC ou os elementos afetados para evitar uma operação incompatível</td>
+</tr>
+<tr>
+<td><strong>Type 2</strong></td>
+<td>Gera indicação de inconsistência; não provoca a mesma suspensão automática da categoria Type 1</td>
+</tr>
+</tbody>
+</table>
+<p>Entre os pontos a conferir estão modo de interface, trunk, VLANs permitidas, MTU e parâmetros STP. Uma divergência específica de VLAN pode afetar somente as VLANs envolvidas, enquanto uma incompatibilidade de âmbito mais amplo tem impacto maior.</p>
+<p>A classificação exata de alguns parâmetros varia entre versões. Leia a saída das verificações no equipamento. <strong>Type 2 não significa que a diferença seja inofensiva</strong>: ainda pode afetar tráfego e precisa ser investigada.</p>
+<h2 id="7-comportamento-diante-de-falhas">7. Comportamento diante de falhas<a class="headerlink" href="#7-comportamento-diante-de-falhas" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Interpretação e efeito esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Perda de um membro do agregado ao dispositivo</td>
+<td>O tráfego pode continuar pelos membros restantes; há redução de capacidade e possível perda transitória</td>
+</tr>
+<tr>
+<td>Perda de um peer</td>
+<td>O dispositivo pode continuar conectado pelo peer sobrevivente, desde que os caminhos necessários permaneçam operacionais</td>
+</tr>
+<tr>
+<td>Peer-link perdido, keepalive alcançável</td>
+<td>O peer remoto está vivo; o secondary suspende seus membros vPC para evitar operação dual-active</td>
+</tr>
+<tr>
+<td>Porta orphan ou peer que a atende indisponível</td>
+<td>A conexão não ganha redundância de chassis por estar numa VLAN de vPC; o resultado depende de onde o dispositivo está conectado e dos caminhos restantes</td>
+</tr>
+</tbody>
+</table>
+<p>Suspender membros vPC não equivale a desligar todas as interfaces do secondary. Portas orphan precisam de análise própria: não presuma que sejam automaticamente suspensas junto com os vPCs.</p>
+<p><strong>[Atenção]</strong> O keepalive não é um mecanismo de consenso que resolve qualquer combinação de falhas. Perder a comunicação entre peers exige analisar a sequência dos eventos, a disponibilidade real de cada equipamento e os mecanismos de recuperação configurados. Evite resumir isso a “o primary sempre fica ativo e o secondary sempre desliga”.</p>
+<h2 id="8-peer-gateway-peer-switch-e-sincronizacao-arp">8. Peer-gateway, peer-switch e sincronização ARP<a class="headerlink" href="#8-peer-gateway-peer-switch-e-sincronizacao-arp" title="Permanent link">&para;</a></h2>
+<p>São recursos com finalidades diferentes:</p>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Problema que trata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>peer-gateway</code></strong></td>
+<td>Permite encaminhamento local de camada 3 para quadros destinados ao MAC de gateway do outro peer, evitando travessia desnecessária pelo peer-link</td>
+</tr>
+<tr>
+<td><strong><code>peer-switch</code></strong></td>
+<td>Trata a apresentação e participação do par no STP</td>
+</tr>
+<tr>
+<td><strong><code>ip arp synchronize</code></strong></td>
+<td>Habilita sincronização de entradas ARP entre peers</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[Complemento do livro]</strong> No cenário de HSRP sobre vPC apresentado no capítulo, ambos os peers podem encaminhar localmente tráfego destinado ao MAC virtual, embora mantenham os papéis de controle HSRP. O papel HSRP e o papel vPC não são a mesma eleição. <code>peer-gateway</code> trata também o caso de quadros destinados ao MAC próprio do outro peer; não é sinônimo de HSRP active-active.</p>
+<h3 id="81-existe-vpc-de-camada-3">8.1 Existe vPC de camada 3?<a class="headerlink" href="#81-existe-vpc-de-camada-3" title="Permanent link">&para;</a></h3>
+<p><strong>Não: o vPC é um Port Channel de camada 2. Um Port Channel roteado existe, mas não pode ser distribuído entre os dois Nexus como um vPC de camada 3.</strong> O livro faz essa distinção explicitamente no capítulo 2, página impressa <strong>134</strong> (página <strong>180 do PDF pessoal</strong>).</p>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Onde fica a função de camada 3?</th>
+<th>É vPC?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Port Channel L3 convencional</strong></td>
+<td>Na interface <code>port-channel</code> roteada, com <code>no switchport</code> e endereço IP</td>
+<td>Não; o canal termina em um sistema lógico em cada extremidade</td>
+</tr>
+<tr>
+<td><strong>Port Channel L2 associado a vPC</strong></td>
+<td>O canal é um <code>switchport</code> access ou trunk; não recebe endereço IP como interface roteada</td>
+<td>Sim; os links podem terminar nos dois peers</td>
+</tr>
+<tr>
+<td><strong>VLAN transportada por vPC, com gateway nos Nexus</strong></td>
+<td>Nas SVIs (<code>interface vlan</code>), configuradas separadamente em cada peer</td>
+<td>O transporte é vPC L2; o roteamento ocorre nas SVIs</td>
+</tr>
+</tbody>
+</table>
+<p>Por exemplo, um servidor pode enviar tráfego para outra sub-rede por um vPC trunk que transporta a VLAN 100. O servidor entrega o pacote IP num quadro Ethernet destinado ao MAC do gateway. O Nexus que recebe esse quadro pode encaminhá-lo em camada 3 pela sua SVI da VLAN 100, conforme a configuração de gateway. <strong>Transportar um pacote que será roteado não transforma o canal de entrada em uma interface roteada.</strong></p>
+<p>Assim, estas configurações representam funções diferentes:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>! Port Channel L3 convencional: exemplo isolado, sem vPC
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>interface port-channel40
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  no switchport
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  ip address 192.0.2.1/30
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>! Port Channel L2 associado ao vPC: nos peers
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>interface port-channel30
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>  switchport
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>  switchport mode trunk
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>  switchport trunk allowed vlan 100
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>  vpc 30
+</span></code></pre></div>
+<p>Os trechos são ilustrativos e não formam uma topologia completa. Não combine <code>no switchport</code>, endereço IP e <code>vpc 30</code> para tentar criar um canal roteado distribuído.</p>
+<h3 id="82-e-a-expressao-layer-3-over-vpc">8.2 E a expressão “Layer 3 over vPC”?<a class="headerlink" href="#82-e-a-expressao-layer-3-over-vpc" title="Permanent link">&para;</a></h3>
+<p><strong>[Complemento de documentação oficial]</strong> A Cisco usa essa expressão para cenários de roteamento sobre VLANs transportadas pelo vPC, inclusive adjacências com os peers em plataformas e versões compatíveis. O recurso <code>layer3 peer-router</code> atende determinados cenários desse tipo. Ele <strong>não converte o Port Channel vPC em uma interface L3</strong>: o canal continua L2, e o roteamento utiliza interfaces de camada 3, como SVIs.</p>
+<p>O livro recomenda enlaces roteados separados para adjacências com roteadores e apresenta uma restrição geral de roteamento dinâmico com peers sobre vPC. Para uma implementação, essa restrição precisa ser confrontada com o suporte da plataforma e versão: a documentação Cisco descreve cenários suportados com recursos específicos. Para este resumo, a distinção essencial é <strong>Port Channel L3 convencional ≠ roteamento sobre um vPC L2</strong>.</p>
+<p>O keepalive também utilizar IP e os peers possuírem recursos como HSRP e peer-gateway não alteram a natureza L2 do vPC.</p>
+<h2 id="9-configuracao-e-verificacao-pontos-de-referencia">9. Configuração e verificação — pontos de referência<a class="headerlink" href="#9-configuracao-e-verificacao-pontos-de-referencia" title="Permanent link">&para;</a></h2>
+<p>A sequência de estudo é: habilitar funcionalidades, criar o domínio, estabelecer keepalive IP, configurar o peer-link e associar os canais dos dispositivos aos respectivos vPC IDs.</p>
+<p>Trechos autorais de referência para NX-OS; <strong>não constituem uma configuração completa nem um laboratório executado</strong>. Pressupõem VLANs existentes, conectividade de gerenciamento e membros físicos dos canais já configurados de forma compatível.</p>
+<h3 id="91-dominio-e-keepalive">9.1 Domínio e keepalive<a class="headerlink" href="#91-dominio-e-keepalive" title="Permanent link">&para;</a></h3>
+<p>No Nexus A, com endereço de gerenciamento <code>192.0.2.1</code>:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>feature vpc
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>feature lacp
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>vpc domain 20
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>  role priority 100
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>  peer-keepalive destination 192.0.2.2 source 192.0.2.1 vrf management
+</span></code></pre></div>
+<p>No Nexus B, com endereço de gerenciamento <code>192.0.2.2</code>:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>feature vpc
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>feature lacp
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>vpc domain 20
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  role priority 200
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>  peer-keepalive destination 192.0.2.1 source 192.0.2.2 vrf management
+</span></code></pre></div>
+<p>Os endereços são exemplos. A VRF indicada precisa oferecer conectividade IP entre origem e destino, sem depender do peer-link.</p>
+<h3 id="92-funcao-dos-canais">9.2 Função dos canais<a class="headerlink" href="#92-funcao-dos-canais" title="Permanent link">&para;</a></h3>
+<p>Configuração lógica equivalente nos dois peers:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>interface port-channel10
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  description PEER-LINK
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  switchport
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>  switchport mode trunk
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>  switchport trunk allowed vlan 100,200
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>  vpc peer-link
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>  no shutdown
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>interface port-channel30
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>  description VPC-PARA-DISPOSITIVO
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>  switchport
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>  switchport mode trunk
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>  switchport trunk allowed vlan 100,200
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>  vpc 30
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>  no shutdown
+</span></code></pre></div>
+<p>O <code>port-channel10</code> é a conexão entre os Nexus. O <code>port-channel30</code> atende o dispositivo, e o comando <code>vpc 30</code> associa suas partes nos dois peers. Os membros físicos ainda precisam ser associados aos canais com configuração compatível; consulte o exemplo de <a href="../port-channels/#7-exemplo-de-configuracao-nx-os">Port Channels e LACP</a>.</p>
+<h3 id="93-o-que-verificar">9.3 O que verificar<a class="headerlink" href="#93-o-que-verificar" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Verificação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>show vpc brief</code></td>
+<td>Adjacência entre peers, consistência, peer-link e estado dos vPCs</td>
+</tr>
+<tr>
+<td><code>show vpc role</code></td>
+<td>Papel operacional e identidade do domínio</td>
+</tr>
+<tr>
+<td><code>show vpc peer-keepalive</code></td>
+<td>Estado e parâmetros da comunicação keepalive</td>
+</tr>
+<tr>
+<td><code>show vpc consistency-parameters global</code></td>
+<td>Compatibilidade de parâmetros globais</td>
+</tr>
+<tr>
+<td><code>show vpc consistency-parameters interface port-channel30</code></td>
+<td>Compatibilidade do canal associado ao vPC</td>
+</tr>
+<tr>
+<td><code>show port-channel summary</code></td>
+<td>Canais e participação dos membros físicos</td>
+</tr>
+<tr>
+<td><code>show lacp neighbor</code></td>
+<td>Identidade do parceiro de agregação</td>
+</tr>
+<tr>
+<td><code>show spanning-tree vlan 100</code></td>
+<td>Root, papéis e estados STP da VLAN</td>
+</tr>
+<tr>
+<td><code>show running-config vpc</code></td>
+<td>Configuração do domínio</td>
+</tr>
+</tbody>
+</table>
+<p>Confira a sintaxe na versão utilizada. Link físico <code>up</code> não comprova adjacência vPC formada, consistência bem-sucedida ou membros agregados.</p>
+<h2 id="10-checklist-de-revisao">10. Checklist de revisão<a class="headerlink" href="#10-checklist-de-revisao" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar a diferença entre Port Channel comum e vPC.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar por que os Nexus continuam com planos de controle independentes.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Identificar domínio, peers, peer-link, keepalive, membros e orphan ports.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Diferenciar domain ID, vPC ID e número de Port Channel.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Distinguir sincronização pelo peer-link e verificação de disponibilidade pelo keepalive.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar por que primary e secondary podem encaminhar simultaneamente.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Relacionar encaminhamento local e prevenção de duplicação pelo peer-link.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Distinguir Type 1 e Type 2 e verificar o âmbito da inconsistência.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar a suspensão no secondary quando o peer-link falha e o outro peer continua vivo.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Diferenciar peer-gateway, peer-switch e sincronização ARP.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Distinguir Port Channel L3, vPC L2 e roteamento por SVIs sobre VLANs do vPC.</li>
+</ul>
+<h2 id="11-referencias-e-escopo">11. Referências e escopo<a class="headerlink" href="#11-referencias-e-escopo" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Livro principal:</strong> Somit Maloo, Iskren Nikolov e Firas Ahmed. <em>CCNP and CCIE Data Center Core DCCOR 350-601 Official Cert Guide</em>, 2ª edição, Cisco Press, ©2024, ISBN 978-0-13-822808-8. Capítulo 2: <strong>Virtual Port Channel</strong>, componentes, papéis, consistência, loop avoidance, interação com HSRP, peer-gateway e comandos. Páginas impressas <strong>122–139</strong>, correspondentes às páginas <strong>168–185 do PDF pessoal</strong>.</li>
+<li>
+<p><strong>Anotações pessoais:</strong> <em>Implement Datacenter Switching Protocols — Virtual Port Channels</em>, páginas <strong>2–11</strong>: benefícios, componentes, CFSoE, papéis, keepalive e recursos opcionais.</p>
+</li>
+<li>
+<p><strong>Consulta de plataforma — camada 3:</strong> <a href="https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/nx-os-software/217274-understand-virtual-port-channel-vpc-en.html">Cisco — Understand Virtual Port Channel (vPC) Enhancements</a>, seção <em>Routing/Layer 3 over vPC (Layer3 Peer Router)</em>. Complementa a restrição geral do livro sem alterar a definição de vPC como canal L2.</p>
+</li>
+</ul>
+<p>Texto, tabelas e exemplos são autorais. O diagrama de componentes foi fornecido pelo autor para ilustrar este resumo. Os PDFs pessoais não integram a publicação. Resumo revisado pelo autor em <strong>13/12/2026</strong>; sua elaboração não representa prática concluída.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Weslley Silva &copy; 2025
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/weslleycsil" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://linkedin.com/in/weslleycsil" target="_blank" rel="noopener" title="linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": [], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1300 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="pt">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Guia de Estudos CCNP DCCOR 350-601" name="description"/>
+<meta content="Weslley Silva" name="author"/>
+<link href="https://infra.expert/cisco-ccnp-350-601/dccor/Network/1.2/port-channels/" rel="canonical"/>
+<link href="../spanning-tree/" rel="prev"/>
+<link href="../../../../tecnologias/" rel="next"/>
+<link href="../../../../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>Port Channels e LACP - Guia de Estudos CCNP DCCOR 350-601</title>
+<link href="../../../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Source+Sans+3:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Source Sans 3";--md-code-font:"Roboto Mono"}</style>
+<link href="../../../../stylesheets/reading.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#dccor-350-601-port-channels-e-lacp">
+          Pular para conteúdo
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Cabeçalho" class="md-header__inner md-grid">
+<a aria-label="Guia de Estudos CCNP DCCOR 350-601" class="md-header__button md-logo" data-md-component="logo" href="../../../.." title="Guia de Estudos CCNP DCCOR 350-601">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            Guia de Estudos CCNP DCCOR 350-601
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Port Channels e LACP
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1M8 13h8v-2H8zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 0 0 5-5 5 5 0 0 0-5-5"></path></svg>
+</label>
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_2" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"></path></svg>
+</label>
+<input aria-label="Switch to system preference" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="black" data-md-color-scheme="slate" id="__palette_2" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to system preference">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5M7 15a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Buscar" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Buscar" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Pesquisar" class="md-search__options">
+<button aria-label="Limpar" class="md-search__icon md-icon" tabindex="-1" title="Limpar" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/weslleycsil/cisco-ccnp-350-601" title="Ir para repositório">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    weslleycsil/cisco-ccnp-350-601
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navegação" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="Guia de Estudos CCNP DCCOR 350-601" class="md-nav__button md-logo" data-md-component="logo" href="../../../.." title="Guia de Estudos CCNP DCCOR 350-601">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+    Guia de Estudos CCNP DCCOR 350-601
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/weslleycsil/cisco-ccnp-350-601" title="Ir para repositório">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    weslleycsil/cisco-ccnp-350-601
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../..">
+<span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Planejamento
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Planejamento
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../roadmap/">
+<span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../progress/">
+<span class="md-ellipsis">
+    
+  
+    Acompanhamento
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Revisão CCNA Data Center
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Revisão CCNA Data Center
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../revisao-ccna-dc/">
+<span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    DCICN 640-911
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    DCICN 640-911
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../revisao-ccna-dc/640-911/">
+<span class="md-ellipsis">
+    
+  
+    Introdução
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../revisao-ccna-dc/640-911/modelos-de-rede/">
+<span class="md-ellipsis">
+    
+  
+    Modelos de rede
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../revisao-ccna-dc/640-911/enderecamento-ipv4/">
+<span class="md-ellipsis">
+    
+  
+    Endereçamento IPv4
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../revisao-ccna-dc/640-911/servicos-de-rede/">
+<span class="md-ellipsis">
+    
+  
+    Serviços de rede
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Estudos DCCOR
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Estudos DCCOR
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../">
+<span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../blueprint/">
+<span class="md-ellipsis">
+    
+  
+    Blueprint da prova
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_4_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Switching
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_4_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Switching
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../spanning-tree/">
+<span class="md-ellipsis">
+    
+  
+    Spanning Tree
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Port Channels e LACP
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Port Channels e LACP
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Índice" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-qual-problema-o-port-channel-resolve">
+<span class="md-ellipsis">
+      
+        1. Qual problema o Port Channel resolve?
+      
+    </span>
+</a>
+<nav aria-label="1. Qual problema o Port Channel resolve?" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11-beneficios-e-limites">
+<span class="md-ellipsis">
+      
+        1.1 Benefícios e limites
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#12-dois-equipamentos-logicos-nao-necessariamente-dois-switches">
+<span class="md-ellipsis">
+      
+        1.2 Dois equipamentos lógicos, não necessariamente dois switches
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-interfaces-de-camada-2-e-de-camada-3">
+<span class="md-ellipsis">
+      
+        2. Interfaces de camada 2 e de camada 3
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-agregacao-estatica-e-lacp">
+<span class="md-ellipsis">
+      
+        3. Agregação estática e LACP
+      
+    </span>
+</a>
+<nav aria-label="3. Agregação estática e LACP" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#31-modo-estatico-on">
+<span class="md-ellipsis">
+      
+        3.1 Modo estático — on
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#32-lacp-link-aggregation-control-protocol">
+<span class="md-ellipsis">
+      
+        3.2 LACP — Link Aggregation Control Protocol
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#33-compatibilidade-dos-modos">
+<span class="md-ellipsis">
+      
+        3.3 Compatibilidade dos modos
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-compatibilidade-entre-os-membros">
+<span class="md-ellipsis">
+      
+        4. Compatibilidade entre os membros
+      
+    </span>
+</a>
+<nav aria-label="4. Compatibilidade entre os membros" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#41-quantos-links-podem-participar">
+<span class="md-ellipsis">
+      
+        4.1 Quantos links podem participar?
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-distribuicao-de-trafego-por-hashing">
+<span class="md-ellipsis">
+      
+        5. Distribuição de tráfego por hashing
+      
+    </span>
+</a>
+<nav aria-label="5. Distribuição de tráfego por hashing" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#51-lacp-negocia-o-hashing-escolhe-o-membro">
+<span class="md-ellipsis">
+      
+        5.1 LACP negocia; o hashing escolhe o membro
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#52-capacidade-agregada-nao-e-velocidade-de-um-fluxo">
+<span class="md-ellipsis">
+      
+        5.2 Capacidade agregada não é velocidade de um fluxo
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#53-por-que-a-distribuicao-pode-ser-desigual">
+<span class="md-ellipsis">
+      
+        5.3 Por que a distribuição pode ser desigual?
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-falha-de-um-membro">
+<span class="md-ellipsis">
+      
+        6. Falha de um membro
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-exemplo-de-configuracao-nx-os">
+<span class="md-ellipsis">
+      
+        7. Exemplo de configuração — NX-OS
+      
+    </span>
+</a>
+<nav aria-label="7. Exemplo de configuração — NX-OS" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#71-canal-de-camada-2-com-lacp">
+<span class="md-ellipsis">
+      
+        7.1 Canal de camada 2 com LACP
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#72-alternativa-estatica">
+<span class="md-ellipsis">
+      
+        7.2 Alternativa estática
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8-verificacao-e-troubleshooting">
+<span class="md-ellipsis">
+      
+        8. Verificação e troubleshooting
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#9-pratica-proposta">
+<span class="md-ellipsis">
+      
+        9. Prática proposta
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#10-checklist-de-revisao">
+<span class="md-ellipsis">
+      
+        10. Checklist de revisão
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11-referencias-e-escopo">
+<span class="md-ellipsis">
+      
+        11. Referências e escopo
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../tecnologias/">
+<span class="md-ellipsis">
+    
+  
+    Por tecnologia
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Índice" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-qual-problema-o-port-channel-resolve">
+<span class="md-ellipsis">
+      
+        1. Qual problema o Port Channel resolve?
+      
+    </span>
+</a>
+<nav aria-label="1. Qual problema o Port Channel resolve?" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11-beneficios-e-limites">
+<span class="md-ellipsis">
+      
+        1.1 Benefícios e limites
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#12-dois-equipamentos-logicos-nao-necessariamente-dois-switches">
+<span class="md-ellipsis">
+      
+        1.2 Dois equipamentos lógicos, não necessariamente dois switches
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-interfaces-de-camada-2-e-de-camada-3">
+<span class="md-ellipsis">
+      
+        2. Interfaces de camada 2 e de camada 3
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-agregacao-estatica-e-lacp">
+<span class="md-ellipsis">
+      
+        3. Agregação estática e LACP
+      
+    </span>
+</a>
+<nav aria-label="3. Agregação estática e LACP" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#31-modo-estatico-on">
+<span class="md-ellipsis">
+      
+        3.1 Modo estático — on
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#32-lacp-link-aggregation-control-protocol">
+<span class="md-ellipsis">
+      
+        3.2 LACP — Link Aggregation Control Protocol
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#33-compatibilidade-dos-modos">
+<span class="md-ellipsis">
+      
+        3.3 Compatibilidade dos modos
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-compatibilidade-entre-os-membros">
+<span class="md-ellipsis">
+      
+        4. Compatibilidade entre os membros
+      
+    </span>
+</a>
+<nav aria-label="4. Compatibilidade entre os membros" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#41-quantos-links-podem-participar">
+<span class="md-ellipsis">
+      
+        4.1 Quantos links podem participar?
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-distribuicao-de-trafego-por-hashing">
+<span class="md-ellipsis">
+      
+        5. Distribuição de tráfego por hashing
+      
+    </span>
+</a>
+<nav aria-label="5. Distribuição de tráfego por hashing" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#51-lacp-negocia-o-hashing-escolhe-o-membro">
+<span class="md-ellipsis">
+      
+        5.1 LACP negocia; o hashing escolhe o membro
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#52-capacidade-agregada-nao-e-velocidade-de-um-fluxo">
+<span class="md-ellipsis">
+      
+        5.2 Capacidade agregada não é velocidade de um fluxo
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#53-por-que-a-distribuicao-pode-ser-desigual">
+<span class="md-ellipsis">
+      
+        5.3 Por que a distribuição pode ser desigual?
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-falha-de-um-membro">
+<span class="md-ellipsis">
+      
+        6. Falha de um membro
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-exemplo-de-configuracao-nx-os">
+<span class="md-ellipsis">
+      
+        7. Exemplo de configuração — NX-OS
+      
+    </span>
+</a>
+<nav aria-label="7. Exemplo de configuração — NX-OS" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#71-canal-de-camada-2-com-lacp">
+<span class="md-ellipsis">
+      
+        7.1 Canal de camada 2 com LACP
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#72-alternativa-estatica">
+<span class="md-ellipsis">
+      
+        7.2 Alternativa estática
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8-verificacao-e-troubleshooting">
+<span class="md-ellipsis">
+      
+        8. Verificação e troubleshooting
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#9-pratica-proposta">
+<span class="md-ellipsis">
+      
+        9. Prática proposta
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#10-checklist-de-revisao">
+<span class="md-ellipsis">
+      
+        10. Checklist de revisão
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11-referencias-e-escopo">
+<span class="md-ellipsis">
+      
+        11. Referências e escopo
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="dccor-350-601-port-channels-e-lacp">DCCOR 350-601 — Port Channels e LACP<a class="headerlink" href="#dccor-350-601-port-channels-e-lacp" title="Permanent link">¶</a></h1>
+<blockquote>
+<p><strong>Objetivo de estudo:</strong> blueprint 1.2 — protocolos de switching; foco em agregação de links e LACP.<br/>
+<strong>Referência principal:</strong> <em>CCNP and CCIE Data Center Core DCCOR 350-601 Official Cert Guide</em>, 2ª edição, capítulo 2, páginas impressas 117–122.<br/>
+<strong>Base de elaboração:</strong> anotações pessoais de Port Channels, páginas 2–5, confrontadas com o livro.<br/>
+<strong>Convenção:</strong> <strong>[Complemento]</strong> desenvolve conceitos além das anotações; <strong>[Atenção]</strong> destaca distinções ou limites importantes.</p>
+</blockquote>
+<h2 id="1-qual-problema-o-port-channel-resolve">1. Qual problema o Port Channel resolve?<a class="headerlink" href="#1-qual-problema-o-port-channel-resolve" title="Permanent link">¶</a></h2>
+<p>Considere dois switches ligados por dois cabos Ethernet. Se os links forem independentes e transportarem a mesma VLAN, o <a href="../spanning-tree/">Spanning Tree</a> pode bloquear um dos caminhos para evitar um loop. Existe redundância física, mas parte da capacidade fica sem uso para o encaminhamento daquela instância STP.</p>
+<p>Um <strong>Port Channel</strong> agrega interfaces físicas compatíveis numa interface lógica. O tráfego pode utilizar vários membros, enquanto os protocolos que operam sobre a interface enxergam uma ligação lógica.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["Switch A"]
+    B["Switch B"]
+
+    subgraph PC["Port-Channel 10 — agregação lógica"]
+        direction TB
+        L1["Membro 1<br/>Ethernet1/1 ↔ Ethernet1/1"]
+        L2["Membro 2<br/>Ethernet1/2 ↔ Ethernet1/2"]
+    end
+
+    A --- L1 --- B
+    A --- L2 --- B
+</code></pre>
+<p><strong>Como ler:</strong> cada caminho representa um cabo entre os switches, identificado pelas interfaces nas duas extremidades. Os dois membros formam uma interface lógica em cada switch; a caixa Port-Channel representa o agrupamento, não um equipamento intermediário.</p>
+<p>As expressões <em>link aggregation</em> e <em>port aggregation</em> descrevem essa agregação. <strong>EtherChannel</strong> é a denominação Cisco para essa família de tecnologias; <strong>Port Channel</strong> também é o nome usado para a interface lógica no NX-OS.</p>
+<h3 id="11-beneficios-e-limites">1.1 Benefícios e limites<a class="headerlink" href="#11-beneficios-e-limites" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Benefício</th>
+<th>Efeito prático</th>
+<th>Limite importante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capacidade agregada</td>
+<td>Diferentes fluxos podem utilizar diferentes membros</td>
+<td>Um fluxo normalmente utiliza um único membro</td>
+</tr>
+<tr>
+<td>Redundância de links</td>
+<td>O tráfego pode ser redistribuído após a perda de um membro</td>
+<td>A capacidade disponível diminui e pode haver perda transitória de pacotes</td>
+</tr>
+<tr>
+<td>Integração com STP</td>
+<td>O canal é tratado como uma porta lógica</td>
+<td>STP ainda pode bloquear o canal inteiro se a topologia exigir</td>
+</tr>
+<tr>
+<td>Continuidade lógica</td>
+<td>A falha de um cabo pode não derrubar a interface lógica</td>
+<td>Depende dos membros restantes e dos requisitos de disponibilidade configurados</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[Atenção]</strong> Port Channel não desativa o STP nem torna qualquer topologia livre de loops. Os membros agregados encaminham conforme o estado do canal lógico na instância STP.</p>
+<h3 id="12-dois-equipamentos-logicos-nao-necessariamente-dois-switches">1.2 Dois equipamentos lógicos, não necessariamente dois switches<a class="headerlink" href="#12-dois-equipamentos-logicos-nao-necessariamente-dois-switches" title="Permanent link">¶</a></h3>
+<p>Um canal convencional liga dois sistemas lógicos: switch–switch, servidor–switch ou outro par de equipamentos que suporte agregação compatível.</p>
+<p>Distribuir os cabos de um mesmo canal de servidor entre <strong>dois switches independentes</strong> exige uma tecnologia de agregação entre chassis, como <strong>vPC</strong>, no lado desses switches. Dois Nexus independentes não passam a formar um único parceiro de agregação apenas por receberem o mesmo número de <code>channel-group</code>.</p>
+<p>O funcionamento detalhado de vPC será tratado separadamente. Um Port Channel comum continua sujeito à falha do equipamento ao qual todos os membros estão ligados.</p>
+<h2 id="2-interfaces-de-camada-2-e-de-camada-3">2. Interfaces de camada 2 e de camada 3<a class="headerlink" href="#2-interfaces-de-camada-2-e-de-camada-3" title="Permanent link">¶</a></h2>
+<p><strong>[Complemento do livro]</strong> A interface lógica pode ter funções diferentes:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Característica</th>
+<th>Exemplo de uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camada 2</td>
+<td>Opera como switchport access ou trunk</td>
+<td>Transportar VLANs entre switches</td>
+</tr>
+<tr>
+<td>Camada 3</td>
+<td>Opera como interface roteada</td>
+<td>Interligar equipamentos por uma rede IP</td>
+</tr>
+</tbody>
+</table>
+<p>No canal de camada 3, o endereço IP pertence à interface lógica. Não se atribui um endereço de enlace independente a cada membro como se fossem conexões roteadas separadas.</p>
+<p>Cada interface física participa de apenas um canal de cada vez. A configuração precisa ser coerente com a função da interface lógica: não se mistura um membro roteado com um canal de camada 2.</p>
+<h2 id="3-agregacao-estatica-e-lacp">3. Agregação estática e LACP<a class="headerlink" href="#3-agregacao-estatica-e-lacp" title="Permanent link">¶</a></h2>
+<h3 id="31-modo-estatico-on">3.1 Modo estático — <code>on</code><a class="headerlink" href="#31-modo-estatico-on" title="Permanent link">¶</a></h3>
+<p>O modo <code>on</code> forma uma agregação estática, sem negociação LACP. Os dois lados precisam estar configurados de maneira compatível.</p>
+<p>Isso não significa que desapareçam as verificações locais de compatibilidade do NX-OS. Significa que não existe a troca LACP com o parceiro para negociar a agregação. Um erro de cabeamento ou de configuração remota pode ter consequências que a configuração estática não detecta pela negociação.</p>
+<p><strong>[Atenção]</strong> Nas referências estudadas, o modo padrão ao criar a associação sem selecionar LACP é <code>on</code>. Nos exemplos, indique o modo explicitamente para deixar a intenção clara.</p>
+<h3 id="32-lacp-link-aggregation-control-protocol">3.2 LACP — Link Aggregation Control Protocol<a class="headerlink" href="#32-lacp-link-aggregation-control-protocol" title="Permanent link">¶</a></h3>
+<p>O <strong>LACP</strong> permite negociar a participação dos membros no canal por meio de mensagens de controle. Ele aparece associado ao IEEE <strong>802.3ad</strong> em referências históricas e ao IEEE <strong>802.1AX</strong> nas anotações.</p>
+<p>No NX-OS, é necessário habilitar a funcionalidade com <code>feature lacp</code> para utilizar os modos de negociação. O NX-OS não utiliza <strong>PAgP</strong>, protocolo de agregação encontrado em outras famílias Cisco.</p>
+<table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Inicia negociação?</th>
+<th>Responde ao parceiro?</th>
+<th>Usa LACP?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>active</code></td>
+<td>Sim</td>
+<td>Sim</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><code>passive</code></td>
+<td>Não</td>
+<td>Sim</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td>Não</td>
+<td>Não participa da negociação LACP</td>
+<td>Não</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-compatibilidade-dos-modos">3.3 Compatibilidade dos modos<a class="headerlink" href="#33-compatibilidade-dos-modos" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Lado A</th>
+<th>Lado B</th>
+<th>Resultado esperado da agregação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>active</code></td>
+<td><code>active</code></td>
+<td>Pode formar canal LACP</td>
+</tr>
+<tr>
+<td><code>active</code></td>
+<td><code>passive</code></td>
+<td>Pode formar canal LACP</td>
+</tr>
+<tr>
+<td><code>passive</code></td>
+<td><code>active</code></td>
+<td>Pode formar canal LACP</td>
+</tr>
+<tr>
+<td><code>passive</code></td>
+<td><code>passive</code></td>
+<td>Não inicia a negociação</td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td><code>on</code></td>
+<td>Pode formar canal estático</td>
+</tr>
+<tr>
+<td><code>active</code> ou <code>passive</code></td>
+<td><code>on</code></td>
+<td>Não forma uma agregação LACP compatível</td>
+</tr>
+</tbody>
+</table>
+<p>Os resultados positivos pressupõem cabeamento e parâmetros compatíveis. O modo, isoladamente, não comprova que o canal esteja operacional.</p>
+<p><strong>[Atenção]</strong> Uma incompatibilidade não garante que o link opere livremente como porta individual. No contexto Nexus 9000 documentado, a falta de PDUs LACP pode suspender membros. Confira o estado operacional, em vez de interpretar link físico ativo como canal formado.</p>
+<h2 id="4-compatibilidade-entre-os-membros">4. Compatibilidade entre os membros<a class="headerlink" href="#4-compatibilidade-entre-os-membros" title="Permanent link">¶</a></h2>
+<p><strong>[Complemento do livro]</strong> Antes de agregar, o NX-OS verifica características das interfaces. Entre os pontos que precisam ser compatíveis estão:</p>
+<ul>
+<li>Função de camada 2 ou camada 3.</li>
+<li>Velocidade e duplex; os membros convencionais estudados operam em full-duplex e com velocidades compatíveis.</li>
+<li>Modo access ou trunk.</li>
+<li>VLAN de acesso, VLAN nativa e lista de VLANs permitidas, conforme a configuração.</li>
+</ul>
+<p>O comando <code>show port-channel compatibility-parameters</code> ajuda a identificar os critérios exigidos pela plataforma.</p>
+<p>Configurações comuns do canal devem ser mantidas na <strong>interface Port-Channel</strong>. Propriedades específicas do membro, como descrição e determinados parâmetros LACP, continuam relacionadas à interface física. Alterar um membro isoladamente não deve ser tratado como forma de atualizar o canal inteiro.</p>
+<h3 id="41-quantos-links-podem-participar">4.1 Quantos links podem participar?<a class="headerlink" href="#41-quantos-links-podem-participar" title="Permanent link">¶</a></h3>
+<p>As anotações salientam corretamente que o limite depende do hardware e do software. O livro menciona plataformas com agregações de 8 ou 16 membros; a documentação Nexus 9000 consultada apresenta canais com até 32 interfaces, conforme o contexto suportado.</p>
+<p><strong>Não memorize um único número como regra para todo Nexus.</strong> Confirme modelo, versão, limites da funcionalidade e a distinção entre membros ativos e de reserva. Um valor máximo documentado não significa que qualquer combinação de interfaces seja aceita.</p>
+<h2 id="5-distribuicao-de-trafego-por-hashing">5. Distribuição de tráfego por hashing<a class="headerlink" href="#5-distribuicao-de-trafego-por-hashing" title="Permanent link">¶</a></h2>
+<h3 id="51-lacp-negocia-o-hashing-escolhe-o-membro">5.1 LACP negocia; o hashing escolhe o membro<a class="headerlink" href="#51-lacp-negocia-o-hashing-escolhe-o-membro" title="Permanent link">¶</a></h3>
+<p>LACP não distribui os pacotes escolhendo a interface menos ocupada a cada transmissão. A negociação define quais membros podem participar; a distribuição do tráfego utiliza um algoritmo de <strong>hash</strong>.</p>
+<p>Conforme a plataforma, configuração e tipo de pacote, o cálculo pode considerar campos como:</p>
+<ul>
+<li>MAC de origem e destino.</li>
+<li>IP de origem e destino.</li>
+<li>Portas TCP/UDP de origem e destino.</li>
+</ul>
+<p>Os campos disponíveis e o algoritmo efetivo precisam ser conferidos no equipamento.</p>
+<h3 id="52-capacidade-agregada-nao-e-velocidade-de-um-fluxo">5.2 Capacidade agregada não é velocidade de um fluxo<a class="headerlink" href="#52-capacidade-agregada-nao-e-velocidade-de-um-fluxo" title="Permanent link">¶</a></h3>
+<p>Considere um Port Channel com <strong>dois links de 10 Gbps</strong>:</p>
+<ul>
+<li>Vários fluxos podem aproveitar uma capacidade agregada nominal de até 20 Gbps em cada direção.</li>
+<li>Um fluxo, no comportamento convencional por hash, permanece associado a um membro e fica limitado à capacidade desse membro.</li>
+<li>Overhead, gargalos e distribuição desigual podem reduzir a vazão útil.</li>
+</ul>
+<p>Manter pacotes do mesmo fluxo no mesmo caminho ajuda a preservar a ordem. Uma transferência única que não ultrapassa aproximadamente a capacidade de um membro não demonstra, por si só, falha do Port Channel.</p>
+<h3 id="53-por-que-a-distribuicao-pode-ser-desigual">5.3 Por que a distribuição pode ser desigual?<a class="headerlink" href="#53-por-que-a-distribuicao-pode-ser-desigual" title="Permanent link">¶</a></h3>
+<p>Se o hash considerar apenas MAC de destino e todos os clientes enviarem para o mesmo destino, os pacotes podem selecionar o mesmo membro. Critérios com maior variedade entre os fluxos podem melhorar a distribuição.</p>
+<p>Mesmo assim, o hash não garante divisão igual: fluxos distintos podem selecionar o mesmo membro, e um fluxo volumoso pode carregar mais uma interface do que vários fluxos pequenos carregam outra.</p>
+<p>Cada equipamento escolhe o membro na sua própria saída. Não se deve presumir que a ida e a volta usem o mesmo cabo.</p>
+<h2 id="6-falha-de-um-membro">6. Falha de um membro<a class="headerlink" href="#6-falha-de-um-membro" title="Permanent link">¶</a></h2>
+<p>O canal normalmente pode continuar operacional se restar pelo menos um membro efetivamente agregado. Uma interface apenas fisicamente ativa, mas suspensa ou fora do canal, não satisfaz essa condição.</p>
+<p><strong>[Complemento]</strong> Um requisito de quantidade mínima de membros pode fazer o canal cair mesmo com um link restante. Confira essa configuração ao analisar a disponibilidade.</p>
+<p>Quando um membro falha, os fluxos afetados precisam utilizar os membros restantes. Isso reduz a capacidade e pode provocar perda transitória durante a adaptação. Não confunda resiliência com garantia de perda zero.</p>
+<h2 id="7-exemplo-de-configuracao-nx-os">7. Exemplo de configuração — NX-OS<a class="headerlink" href="#7-exemplo-de-configuracao-nx-os" title="Permanent link">¶</a></h2>
+<p>Exemplo autoral para dois switches com <code>Ethernet1/1</code> e <code>Ethernet1/2</code> disponíveis e ligados entre si. Ajuste VLANs, portas e sintaxe ao laboratório. As VLANs 10 e 20 devem existir nos dois lados.</p>
+<h3 id="71-canal-de-camada-2-com-lacp">7.1 Canal de camada 2 com LACP<a class="headerlink" href="#71-canal-de-camada-2-com-lacp" title="Permanent link">¶</a></h3>
+<p>Aplicar uma configuração equivalente em ambos os equipamentos:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>configure terminal
+</span><span id="__span-0-2"><a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>feature lacp
+</span><span id="__span-0-3"><a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>interface port-channel10
+</span><span id="__span-0-5"><a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>  description LACP-PARA-SWITCH-VIZINHO
+</span><span id="__span-0-6"><a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>  switchport
+</span><span id="__span-0-7"><a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>  switchport mode trunk
+</span><span id="__span-0-8"><a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>  switchport trunk allowed vlan 10,20
+</span><span id="__span-0-9"><a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>  no shutdown
+</span><span id="__span-0-10"><a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a>interface ethernet1/1-2
+</span><span id="__span-0-12"><a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>  description MEMBRO-PO10
+</span><span id="__span-0-13"><a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a>  switchport
+</span><span id="__span-0-14"><a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a>  switchport mode trunk
+</span><span id="__span-0-15"><a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a>  switchport trunk allowed vlan 10,20
+</span><span id="__span-0-16"><a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a>  channel-group 10 mode active
+</span><span id="__span-0-17"><a href="#__codelineno-0-17" id="__codelineno-0-17" name="__codelineno-0-17"></a>  no shutdown
+</span></code></pre></div>
+<p>O exemplo usa <code>active</code> nos dois lados, combinação válida. Um dos lados pode ser <code>passive</code>, desde que o outro inicie a negociação. Em um trunk entre switches, não configure Edge apenas por estar usando Port Channel.</p>
+<p>O número 10 identifica o canal local; esse número não precisa ser igual no parceiro para a negociação LACP, embora usar a mesma identificação facilite a operação. O parceiro lógico e os parâmetros da agregação precisam ser corretos.</p>
+<h3 id="72-alternativa-estatica">7.2 Alternativa estática<a class="headerlink" href="#72-alternativa-estatica" title="Permanent link">¶</a></h3>
+<p>Para um canal estático, a associação dos membros usa:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>channel-group 10 mode on
+</span></code></pre></div>
+<p>Esse trecho é uma alternativa ao modo LACP, não um comando a executar em seguida para converter um canal ativo. Planeje a remoção e recriação das associações conforme a versão, com as duas extremidades alinhadas.</p>
+<h2 id="8-verificacao-e-troubleshooting">8. Verificação e troubleshooting<a class="headerlink" href="#8-verificacao-e-troubleshooting" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>O que verificar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>show port-channel summary</code></td>
+<td>Estado lógico e participação efetiva de cada membro</td>
+</tr>
+<tr>
+<td><code>show port-channel compatibility-parameters</code></td>
+<td>Critérios de compatibilidade</td>
+</tr>
+<tr>
+<td><code>show interface port-channel10</code></td>
+<td>Estado, contadores e informações da interface lógica</td>
+</tr>
+<tr>
+<td><code>show interface ethernet1/1</code></td>
+<td>Estado físico, erros e contadores do membro</td>
+</tr>
+<tr>
+<td><code>show lacp neighbor</code></td>
+<td>Identidade do parceiro LACP nos links</td>
+</tr>
+<tr>
+<td><code>show lacp counters</code></td>
+<td>Troca de mensagens LACP</td>
+</tr>
+<tr>
+<td><code>show port-channel load-balance</code></td>
+<td>Critério de distribuição configurado</td>
+</tr>
+<tr>
+<td><code>show spanning-tree vlan 10</code></td>
+<td>Papel e estado do Port Channel na instância STP</td>
+</tr>
+<tr>
+<td><code>show running-config interface port-channel10</code></td>
+<td>Configuração lógica</td>
+</tr>
+<tr>
+<td><code>show logging logfile</code></td>
+<td>Eventos de incompatibilidade, suspensão ou falha</td>
+</tr>
+</tbody>
+</table>
+<p>Confirme a sintaxe na versão utilizada. Leia a legenda produzida por <code>show port-channel summary</code>: os indicadores de membro agregado, suspenso ou individual são mais úteis que verificar apenas se a porta física está <code>up</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Hipótese inicial</th>
+<th>Como investigar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Membros ativos fisicamente, canal não formado</td>
+<td><code>passive/passive</code>, LACP ausente ou parceiro incorreto</td>
+<td>Modos, vizinhos, contadores e cabeamento</td>
+</tr>
+<tr>
+<td>Um membro não participa</td>
+<td>Incompatibilidade de parâmetros</td>
+<td>Configurações lógica e física, critérios de compatibilidade</td>
+</tr>
+<tr>
+<td>Quase todo tráfego num membro</td>
+<td>Pouca diversidade dos campos do hash</td>
+<td>Critério de distribuição e variedade dos fluxos</td>
+</tr>
+<tr>
+<td>Canal cai após perda de um link</td>
+<td>Nenhum membro agregado restante ou mínimo de membros</td>
+<td>Estado dos sobreviventes e configuração do canal</td>
+</tr>
+<tr>
+<td>Canal L2 aparece bloqueado</td>
+<td>STP identificou outro caminho preferível</td>
+<td>Topologia da VLAN e papel do canal</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-pratica-proposta">9. Prática proposta<a class="headerlink" href="#9-pratica-proposta" title="Permanent link">¶</a></h2>
+<p>Roteiro autoral, ainda não executado:</p>
+<ol>
+<li>Criar o canal LACP entre dois Nexus, começando com dois membros.</li>
+<li>Confirmar que os dois estão agregados e que STP mostra a interface lógica.</li>
+<li>Comparar <code>active/active</code> com <code>active/passive</code>.</li>
+<li>Testar <code>passive/passive</code> num ambiente isolado e observar a ausência de negociação iniciada.</li>
+<li>Restaurar uma combinação válida e desligar um membro; verificar canal, contadores e conectividade.</li>
+<li>Comparar um fluxo com vários fluxos diferentes antes de concluir algo sobre o balanceamento.</li>
+<li>Introduzir uma incompatibilidade de VLAN ou modo em laboratório e identificar o diagnóstico.</li>
+</ol>
+<p>A imagem do CML pode não reproduzir capacidade, hashing e características de hardware de um Nexus físico. Use-a para validar configuração e estados suportados; não trate o resultado como teste de desempenho do equipamento real.</p>
+<h2 id="10-checklist-de-revisao">10. Checklist de revisão<a class="headerlink" href="#10-checklist-de-revisao" title="Permanent link">¶</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input disabled="" type="checkbox"/><span class="task-list-indicator"></span></label> Explicar por que o STP enxerga o Port Channel como uma porta lógica.</li>
+<li class="task-list-item"><label class="task-list-control"><input disabled="" type="checkbox"/><span class="task-list-indicator"></span></label> Diferenciar agregação comum e agregação entre chassis.</li>
+<li class="task-list-item"><label class="task-list-control"><input disabled="" type="checkbox"/><span class="task-list-indicator"></span></label> Distinguir <code>active</code>, <code>passive</code> e <code>on</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input disabled="" type="checkbox"/><span class="task-list-indicator"></span></label> Explicar por que <code>passive/passive</code> não inicia a negociação.</li>
+<li class="task-list-item"><label class="task-list-control"><input disabled="" type="checkbox"/><span class="task-list-indicator"></span></label> Identificar a necessidade de <code>feature lacp</code> e a ausência de PAgP no NX-OS.</li>
+<li class="task-list-item"><label class="task-list-control"><input disabled="" type="checkbox"/><span class="task-list-indicator"></span></label> Conferir compatibilidade e participação efetiva dos membros.</li>
+<li class="task-list-item"><label class="task-list-control"><input disabled="" type="checkbox"/><span class="task-list-indicator"></span></label> Diferenciar capacidade agregada e capacidade de um fluxo.</li>
+<li class="task-list-item"><label class="task-list-control"><input disabled="" type="checkbox"/><span class="task-list-indicator"></span></label> Explicar por que o hash pode distribuir tráfego de modo desigual.</li>
+<li class="task-list-item"><label class="task-list-control"><input disabled="" type="checkbox"/><span class="task-list-indicator"></span></label> Verificar o impacto da perda de um membro.</li>
+<li class="task-list-item"><label class="task-list-control"><input disabled="" type="checkbox"/><span class="task-list-indicator"></span></label> Interpretar os estados exibidos por <code>show port-channel summary</code>.</li>
+</ul>
+<h2 id="11-referencias-e-escopo">11. Referências e escopo<a class="headerlink" href="#11-referencias-e-escopo" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Anotações pessoais:</strong> <em>Implement Datacenter Switching Protocols — Port Channels</em>, páginas 2–5. Agregação, relação com STP, benefícios, hashing, limites de membros e modos LACP.</li>
+<li><strong>Livro principal:</strong> Somit Maloo, Iskren Nikolov e Firas Ahmed. <em>CCNP and CCIE Data Center Core DCCOR 350-601 Official Cert Guide</em>, 2ª edição, Cisco Press, ©2024, ISBN 978-0-13-822808-8. Capítulo 2, seções <strong>Port Channels</strong> e <strong>Port Channel Load Balance</strong>, páginas impressas <strong>117–122</strong>; páginas <strong>163–168 do PDF pessoal</strong>. A página 122 também introduz vPC.</li>
+<li><strong>Consulta de plataforma:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x/m_configuring_port_channels_93x.html">Cisco Nexus 9000 NX-OS Interfaces Configuration Guide, Release 10.6(x) — Configuring Port Channels</a>.</li>
+</ul>
+<p>Este texto é um resumo autoral. A referência de plataforma complementa os limites e comportamentos específicos que variam em relação ao contexto do livro. Exemplos de configuração e prática precisam ser validados na imagem e versão utilizadas; a elaboração deste resumo não representa prática concluída.</p>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      Weslley Silva © 2025
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+<div class="md-social">
+<a class="md-social__link" href="https://github.com/weslleycsil" rel="noopener" target="_blank" title="github.com">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"></path></svg>
+</a>
+<a class="md-social__link" href="https://linkedin.com/in/weslleycsil" rel="noopener" target="_blank" title="linkedin.com">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": [], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+<script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script type="module">import mermaid from "https://unpkg.com/mermaid@10.4.0/dist/mermaid.esm.min.mjs";
+window.mermaidConfig = {default: {
+    startOnLoad: false
+}};</script></body>
+</html>
